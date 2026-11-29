@@ -1,0 +1,27 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
+# Root .env holds the OpenRouter key. backend/.env holds season and model, and must not blank the key.
+load_dotenv(BACKEND_ROOT.parent / ".env")
+load_dotenv(BACKEND_ROOT / ".env")
+
+DATA_DIR = BACKEND_ROOT / "data"
+REPORTS_DIR = DATA_DIR / "reports"
+CORPUS_PATH = DATA_DIR / "corpus.jsonl"
+CHROMA_DIR = DATA_DIR / "chroma"
+BM25_PATH = DATA_DIR / "bm25.pkl"
+INDEX_META_PATH = DATA_DIR / "index_meta.json"
+
+EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
+COLLECTION_NAME = "players"
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+DEFAULT_SEASON = int(os.getenv("SEASON", "2025"))
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "baidu/ernie-5.5-flash-preview:free")
+
+SKILL_POSITIONS = ("QB", "RB", "WR", "TE")
+BM25_WEIGHT = 0.4
+VECTOR_WEIGHT = 0.6
+CANDIDATES = 40

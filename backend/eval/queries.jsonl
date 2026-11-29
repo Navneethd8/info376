@@ -1,0 +1,5 @@
+{"query": "Ja'Marr Chase receiving yards and touchdowns", "expected": "Ja'Marr Chase", "position": "WR", "k": 5}
+{"query": "Josh Allen quarterback passing touchdowns", "expected": "Josh Allen", "position": "QB", "k": 5}
+{"query": "Justin Jefferson wide receiver season production", "expected": "Justin Jefferson", "position": "WR", "k": 5}
+{"query": "Saquon Barkley rushing yards", "expected": "Saquon Barkley", "position": "RB", "k": 5}
+{"query": "Brock Bowers tight end targets", "expected": "Brock Bowers", "position": "TE", "k": 5}
