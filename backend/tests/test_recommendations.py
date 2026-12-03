@@ -1,0 +1,138 @@
+import unittest
+from unittest.mock import patch
+
+from app.recommendations import _best_lineup, start_sit, trades, waivers
+
+
+def player(player_id: str, position: str, points: float, slot: str = "BN") -> dict:
+    return {
+        "player_id": player_id,
+        "player_name": player_id,
+        "position": position,
+        "team": "SEA",
+        "slot": slot,
+    }
+
+
+def projection(player_id: str, position: str, points: float) -> dict:
+    return {
+        **player(player_id, position, points),
+        "projected_ppr": points,
+        "rolling_average_ppr": points,
+        "method": "rolling_average",
+        "target_week": 18,
+    }
+
+
+class RecommendationTests(unittest.TestCase):
+    def test_lineup_uses_position_slots_and_best_eligible_flex_player(self) -> None:
+        players = [
+            projection("qb", "QB", 10),
+            projection("rb1", "RB", 20),
+            projection("rb2", "RB", 19),
+            projection("rb3", "RB", 18),
+            projection("wr1", "WR", 17),
+            projection("wr2", "WR", 16),
+            projection("wr3", "WR", 15),
+            projection("te1", "TE", 14),
+            projection("te2", "TE", 13),
+        ]
+
+        result = _best_lineup(players)
+
+        self.assertEqual(result["projected_ppr"], 114)
+        self.assertEqual(result["slots"][-1]["player"]["player_id"], "rb3")
+
+    def test_start_sit_promotes_the_higher_projected_roster_player(self) -> None:
+        projections = {
+            "qb-low": projection("qb-low", "QB", 10),
+            "qb-high": projection("qb-high", "QB", 20),
+        }
+        with patch("app.recommendations.get_projections", return_value=projections):
+            result = start_sit(
+                [player("qb-low", "QB", 10, "START"), player("qb-high", "QB", 20)]
+            )
+
+        self.assertEqual(result["projected_improvement"], 10)
+        self.assertEqual(result["moves"][0]["start"]["player_id"], "qb-high")
+        self.assertEqual(result["moves"][0]["sit"]["player_id"], "qb-low")
+
+    def test_waivers_only_considers_explicitly_available_candidates(self) -> None:
+        projections = {
+            "owned": projection("owned", "RB", 10),
+            "available": projection("available", "RB", 15),
+            "not-submitted": projection("not-submitted", "RB", 30),
+        }
+        with patch("app.recommendations.get_projections", return_value=projections):
+            result = waivers(
+                [player("owned", "RB", 10, "START")],
+                ["available"],
+            )
+
+        self.assertEqual(result["available_candidates_considered"], 1)
+        self.assertEqual(
+            [item["player_id"] for item in result["recommendations"]],
+            ["available"],
+        )
+        self.assertTrue(result["recommendations"][0]["recommended"])
+
+    def test_trade_results_improve_both_rosters(self) -> None:
+        values = {
+            "a-qb": ("QB", 25),
+            "a-rb1": ("RB", 30),
+            "a-rb2": ("RB", 25),
+            "a-rb3": ("RB", 20),
+            "a-rb-trade": ("RB", 1),
+            "a-wr": ("WR", 10),
+            "a-te": ("TE", 10),
+            "b-qb": ("QB", 25),
+            "b-wr1": ("WR", 30),
+            "b-wr2": ("WR", 25),
+            "b-wr3": ("WR", 20),
+            "b-wr-trade": ("WR", 1),
+            "b-rb": ("RB", 10),
+            "b-te": ("TE", 10),
+        }
+        projections = {
+            player_id: projection(player_id, position, points)
+            for player_id, (position, points) in values.items()
+        }
+        roster_a = [
+            player("a-qb", "QB", 25),
+            player("a-rb1", "RB", 30),
+            player("a-rb2", "RB", 25),
+            player("a-rb3", "RB", 20),
+            player("a-rb-trade", "RB", 1),
+            player("a-wr", "WR", 10),
+            player("a-te", "TE", 10),
+        ]
+        roster_b = [
+            player("b-qb", "QB", 25),
+            player("b-wr1", "WR", 30),
+            player("b-wr2", "WR", 25),
+            player("b-wr3", "WR", 20),
+            player("b-wr-trade", "WR", 1),
+            player("b-rb", "RB", 10),
+            player("b-te", "TE", 10),
+        ]
+        with patch("app.recommendations.get_projections", return_value=projections):
+            result = trades(roster_a, roster_b)
+
+        expected = next(
+            item
+            for item in result["mutually_beneficial_trades"]
+            if item["roster_a_gives"]["player_id"] == "a-rb-trade"
+            and item["roster_a_receives"]["player_id"] == "b-wr-trade"
+        )
+        self.assertGreater(expected["roster_a_improvement"], 0)
+        self.assertGreater(expected["roster_b_improvement"], 0)
+        self.assertTrue(
+            all(
+                item["roster_a_improvement"] > 0 and item["roster_b_improvement"] > 0
+                for item in result["mutually_beneficial_trades"]
+            )
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

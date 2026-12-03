@@ -147,6 +147,27 @@ textarea {
   gap: 8px;
 }
 
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.tab {
+  background: transparent;
+  color: var(--muted);
+  border-color: transparent;
+  padding: 7px 12px;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
 button {
   border: 1px solid var(--ink);
   background: var(--ink);

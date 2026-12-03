@@ -6,9 +6,10 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.config import OPENROUTER_MODEL
 from app.rag import generate, llm_configured
+from app.recommendations import start_sit, trades, waivers
 from app.retrieve import find_players, index_status, roster_documents, search
 
-app = FastAPI(title="ANA Fantasy Search")
+app = FastAPI(title="ANA Fantasy Recommendations")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -28,6 +29,11 @@ class RosterPlayer(BaseModel):
     @classmethod
     def strip_text(cls, value: str) -> str:
         return value.strip()
+
+    @field_validator("position")
+    @classmethod
+    def normalize_position(cls, value: str) -> str:
+        return value.strip().upper()
 
     @field_validator("slot")
     @classmethod
@@ -65,6 +71,26 @@ class QueryRequest(BaseModel):
     @classmethod
     def clamp_k(cls, value: int) -> int:
         return max(1, min(value, 20))
+
+
+class WaiverRequest(BaseModel):
+    roster: list[RosterPlayer] = Field(default_factory=list, max_length=16)
+    available_player_ids: list[str] = Field(default_factory=list, max_length=200)
+    limit: int = Field(default=10, ge=1, le=25)
+
+    @field_validator("available_player_ids")
+    @classmethod
+    def clean_candidate_ids(cls, values: list[str]) -> list[str]:
+        return list(dict.fromkeys(value.strip() for value in values if value.strip()))
+
+
+class RosterRequest(BaseModel):
+    roster: list[RosterPlayer] = Field(default_factory=list, max_length=16)
+
+
+class TradeRequest(BaseModel):
+    roster_a: list[RosterPlayer] = Field(default_factory=list, max_length=16)
+    roster_b: list[RosterPlayer] = Field(default_factory=list, max_length=16)
 
 
 def _run_search(body: QueryRequest) -> dict:
@@ -135,3 +161,35 @@ def ask_route(body: QueryRequest) -> dict:
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"OpenRouter request failed: {exc}") from exc
     return {**found, "answer": answer, "llm_configured": True, "message": None}
+
+
+def _recommendation_error(exc: Exception) -> HTTPException:
+    return HTTPException(status_code=503, detail=str(exc))
+
+
+@app.post("/api/start-sit")
+def start_sit_route(body: RosterRequest) -> dict:
+    try:
+        roster = [player.model_dump() for player in body.roster]
+        return start_sit(roster)
+    except (FileNotFoundError, ValueError) as exc:
+        raise _recommendation_error(exc) from exc
+
+
+@app.post("/api/waivers")
+def waivers_route(body: WaiverRequest) -> dict:
+    try:
+        roster = [player.model_dump() for player in body.roster]
+        return waivers(roster, body.available_player_ids, body.limit)
+    except (FileNotFoundError, ValueError) as exc:
+        raise _recommendation_error(exc) from exc
+
+
+@app.post("/api/trades")
+def trades_route(body: TradeRequest) -> dict:
+    try:
+        roster_a = [player.model_dump() for player in body.roster_a]
+        roster_b = [player.model_dump() for player in body.roster_b]
+        return trades(roster_a, roster_b)
+    except (FileNotFoundError, ValueError) as exc:
+        raise _recommendation_error(exc) from exc
