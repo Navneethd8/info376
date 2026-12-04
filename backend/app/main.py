@@ -100,7 +100,8 @@ def _run_search(body: QueryRequest) -> dict:
             position=body.position,
             team=body.team,
             week=body.week,
-            season=body.season,
+            # Older seasons are indexed for projections; search the latest one unless asked.
+            season=body.season if body.season is not None else index_status().get("season"),
             k=body.k,
         )
     except FileNotFoundError as exc:

@@ -1,0 +1,93 @@
+{
+  "season": 2025,
+  "leagues": 5,
+  "teams": 12,
+  "active_only": false,
+  "seed": 376,
+  "start_sit": {
+    "gbm": {
+      "points_per_week": 77.26142592592592,
+      "pct_of_optimal": 0.7704383667201519
+    },
+    "season_avg": {
+      "points_per_week": 75.50837037037037,
+      "pct_of_optimal": 0.752301597623841
+    },
+    "rolling3": {
+      "points_per_week": 75.43590740740741,
+      "pct_of_optimal": 0.7531731266721867
+    },
+    "last_week": {
+      "points_per_week": 73.55711111111111,
+      "pct_of_optimal": 0.7375401521683184
+    },
+    "random": {
+      "points_per_week": 58.89318518518518,
+      "pct_of_optimal": 0.5893110951483344
+    },
+    "oracle": {
+      "points_per_week": 99.44748148148147,
+      "pct_of_optimal": 1.0
+    }
+  },
+  "head_to_head": {
+    "season_avg": {
+      "gbm_wins": 0.40370370370370373,
+      "ties": 0.30648148148148147
+    },
+    "rolling3": {
+      "gbm_wins": 0.3768518518518518,
+      "ties": 0.38333333333333336
+    },
+    "last_week": {
+      "gbm_wins": 0.524074074074074,
+      "ties": 0.11666666666666667
+    },
+    "random": {
+      "gbm_wins": 0.7916666666666666,
+      "ties": 0.003703703703703704
+    }
+  },
+  "waivers": {
+    "gbm": {
+      "recommendation_rate": 1.0,
+      "mean_realized_gain_when_recommended": 8.951333333333334,
+      "mean_projected_gain_when_recommended": 6.609537037037037,
+      "hit_rate": 0.6925925925925925,
+      "mean_realized_gain_per_team_week": 8.951333333333334
+    },
+    "season_avg": {
+      "recommendation_rate": 1.0,
+      "mean_realized_gain_when_recommended": 11.227407407407409,
+      "mean_projected_gain_when_recommended": 13.010722222222222,
+      "hit_rate": 0.7592592592592593,
+      "mean_realized_gain_per_team_week": 11.227407407407409
+    },
+    "rolling3": {
+      "recommendation_rate": 1.0,
+      "mean_realized_gain_when_recommended": 7.293111111111112,
+      "mean_projected_gain_when_recommended": 14.053425925925927,
+      "hit_rate": 0.6481481481481481,
+      "mean_realized_gain_per_team_week": 7.293111111111112
+    },
+    "oracle": {
+      "mean_realized_gain_per_team_week": 24.894296296296297
+    }
+  },
+  "trades": {
+    "gbm": {
+      "suggested": 0,
+      "both_sides_gained": NaN,
+      "at_least_one_gained": NaN,
+      "mean_projected_gain_per_side_per_week": NaN,
+      "mean_realized_gain_per_side_per_week": NaN
+    },
+    "season_avg": {
+      "suggested": 0,
+      "both_sides_gained": NaN,
+      "at_least_one_gained": NaN,
+      "mean_projected_gain_per_side_per_week": NaN,
+      "mean_realized_gain_per_side_per_week": NaN
+    }
+  }
+}

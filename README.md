@@ -16,10 +16,10 @@ python -m app.ingest
 uvicorn app.main:app --reload --port 8000
 ```
 
-The first ingest downloads skill-position data from nflverse, available injury data, and an ESPN NFL news snapshot, then embeds the documents. It also reads optional Markdown reports from `backend/data/reports`. The first run downloads `all-MiniLM-L6-v2`. To index another season:
+The first ingest downloads skill-position data from nflverse, available injury data, and an ESPN NFL news snapshot, then embeds the documents. It also reads optional Markdown reports from `backend/data/reports`. The first run downloads `all-MiniLM-L6-v2`. By default ingest indexes `SEASON` (2025) plus two earlier seasons (`HISTORY_SEASONS=2`). The earlier seasons give the projection model more training weeks. Season cards also carry draft round, pick, and rookie status from nflverse draft picks. Search uses the latest season unless a request passes `season`. To change the seasons:
 
 ```powershell
-python -m app.ingest --season 2026
+python -m app.ingest --season 2026 --history 2
 ```
 
 On Windows ARM devices (such as Snapdragon PCs) running x64-emulated Python, if Polars reports `unknown feature flag: 'sse3'`, set this PowerShell-session variable before ingesting:
@@ -58,7 +58,7 @@ The recommendation UI uses the roster on the left:
 
 The API also exposes `POST /api/start-sit`, `POST /api/waivers`, and `POST /api/trades`. All accept the existing player IDs and roster fields (`player_id`, `player_name`, `position`, `team`, and `slot`). Waivers takes `available_player_ids`; trades takes separate `roster_a` and `roster_b` arrays. Interactive API documentation is available at http://localhost:8000/docs.
 
-The projection model reads weekly `stats.ppr` and stat fields from `backend/data/corpus.jsonl`. It creates lagged and rolling features using only games before each training target and splits historical examples by whole target weeks to establish a chronological holdout. When the earlier training partition is large enough, the serving model is refit on all observed labels (all precede the forecast week); otherwise, it falls back to the player's mean PPR over their latest three indexed games. Each response labels the prediction method and target week. Holdout accuracy metrics are not included.
+The projection model reads weekly `stats.ppr` and stat fields from `backend/data/corpus.jsonl`. It creates lagged and rolling features using only games before each training target and splits historical examples by whole target weeks to establish a chronological holdout. When the earlier training partition is large enough, the serving model is refit on all observed labels (all precede the forecast week); otherwise, it falls back to the player's mean PPR over their latest three indexed games. Each response labels the prediction method and target week. Walk-forward accuracy is measured in `backend/eval` (see below).
 
 Run backend unit tests from the repository root:
 
@@ -80,17 +80,19 @@ Drop extra `.md` files in `backend/data/reports` and run ingest again to add the
 
 ## Recommendation limitations
 
-Recommendations are based on the weekly stats available in the local corpus, not upcoming opponent/matchup forecasts, projections from third parties, or real-time injury/news updates. The forecast target is computed as the week after the latest indexed week; a completed season can therefore yield a target beyond the regular season. Re-run ingest for a newer season when its data is available. A roster's league-specific scoring rules and lineup slots are not configurable yet: recommendations use the project's PPR scoring and the UI's standard slots. Waiver candidates and the trade partner's roster must be provided by the user; the app does not claim that every unowned player is available. The project does not currently include recommendation-accuracy evaluation metrics or plots.
+Recommendations are based on the weekly stats available in the local corpus, not upcoming opponent/matchup forecasts, projections from third parties, or real-time injury/news updates. The forecast target is computed as the week after the latest indexed week; a completed season can therefore yield a target beyond the regular season. Re-run ingest for a newer season when its data is available. A roster's league-specific scoring rules and lineup slots are not configurable yet: recommendations use the project's PPR scoring and the UI's standard slots. Waiver candidates and the trade partner's roster must be provided by the user; the app does not claim that every unowned player is available.
 
-## Retrieval check
+## Evaluation
 
 ```powershell
 cd backend
 .\.venv\Scripts\Activate.ps1
-python -m app.eval_retrieval
+python -m eval.run_all
 ```
 
-That prints how often a named player shows up in the top 5 for the queries in `backend/eval/queries.jsonl`.
+This runs the retrieval metrics (P@k, MRR, nDCG over 43 labeled queries), the walk-forward projection error, and the start/sit, waiver, and trade backtest. Metrics and plots go to `backend/eval/results/`. Setup, results, and limitations are written up in `backend/eval/README.md`.
+
+`python -m app.eval_retrieval` still runs the original 5-query named-player smoke check.
 
 ## What is stored
 

@@ -87,6 +87,8 @@ def fuse(
     bm25_scores: dict[str, float],
     vector_scores: dict[str, float],
     k: int,
+    bm25_weight: float = BM25_WEIGHT,
+    vector_weight: float = VECTOR_WEIGHT,
 ) -> list[dict]:
     keyword = minmax(bm25_scores)
     semantic = minmax(vector_scores)
@@ -97,7 +99,7 @@ def fuse(
         ranked.append(
             {
                 "id": doc_id,
-                "score": BM25_WEIGHT * keyword_score + VECTOR_WEIGHT * semantic_score,
+                "score": bm25_weight * keyword_score + vector_weight * semantic_score,
                 "bm25": keyword_score,
                 "vector": semantic_score,
             }
@@ -125,12 +127,16 @@ def _load_index():
             if not player_id:
                 continue
             by_player[player_id].append(doc)
-            if doc.get("doc_type") == "season":
+            known = players.get(player_id)
+            if doc.get("doc_type") == "season" and (
+                known is None or int(doc.get("season") or 0) >= known["season"]
+            ):
                 players[player_id] = {
                     "player_id": player_id,
                     "player_name": doc.get("player_name") or "",
                     "position": doc.get("position") or "",
                     "team": doc.get("team") or "",
+                    "season": int(doc.get("season") or 0),
                 }
     with BM25_PATH.open("rb") as handle:
         payload = pickle.load(handle)
@@ -196,12 +202,16 @@ def search(
     week: int | None = None,
     season: int | None = None,
     k: int = 8,
+    bm25_weight: float = BM25_WEIGHT,
+    vector_weight: float = VECTOR_WEIGHT,
+    expand: bool = True,
 ) -> dict:
-    expanded = expand_query(query.strip())
+    """Hybrid search. Weights and `expand` exist so evaluation can compare variants."""
+    expanded = expand_query(query.strip()) if expand else query.strip()
     index = _load_index()
     tokens = tokenize(expanded)
     keyword_scores: dict[str, float] = {}
-    if tokens:
+    if tokens and bm25_weight > 0:
         raw_scores = index["bm25"].get_scores(tokens)
         pairs = []
         for doc_id, score in zip(index["ids"], raw_scores):
@@ -216,7 +226,7 @@ def search(
     vector_scores: dict[str, float] = {}
     try:
         collection = _collection()
-        count = collection.count()
+        count = collection.count() if vector_weight > 0 else 0
         if count:
             query_kwargs = {
                 "query_embeddings": embed_texts([expanded]),
@@ -239,7 +249,7 @@ def search(
         print(f"Vector search returned no rows for this filter: {exc}")
         vector_scores = {}
 
-    fused = fuse(keyword_scores, vector_scores, k)
+    fused = fuse(keyword_scores, vector_scores, k, bm25_weight, vector_weight)
     results = []
     for item in fused:
         doc = index["docs"].get(item["id"])
@@ -262,7 +272,9 @@ def find_players(query: str, limit: int = 8) -> list[dict]:
         rank = 0 if name.startswith(needle) else 1
         matches.append((rank, name, player))
     matches.sort(key=lambda item: (item[0], item[1]))
-    return [item[2] for item in matches[:limit]]
+    return [
+        {key: value for key, value in item[2].items() if key != "season"} for item in matches[:limit]
+    ]
 
 
 def roster_documents(player_ids: list[str]) -> list[dict]:
@@ -271,9 +283,14 @@ def roster_documents(player_ids: list[str]) -> list[dict]:
     chosen = []
     for player_id in player_ids:
         cards = index["by_player"].get(player_id) or []
-        season = next((doc for doc in cards if doc.get("doc_type") == "season"), None)
+        seasons = [doc for doc in cards if doc.get("doc_type") == "season"]
+        season = max(seasons, key=lambda doc: int(doc.get("season") or 0)) if seasons else None
         weekly = [doc for doc in cards if doc.get("doc_type") == "weekly"]
-        latest = max(weekly, key=lambda doc: int(doc.get("week") or 0)) if weekly else None
+        latest = (
+            max(weekly, key=lambda doc: (int(doc.get("season") or 0), int(doc.get("week") or 0)))
+            if weekly
+            else None
+        )
         for doc in (season, latest):
             if doc is None:
                 continue

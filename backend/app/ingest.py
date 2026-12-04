@@ -14,6 +14,7 @@ from app.config import (
     COLLECTION_NAME,
     CORPUS_PATH,
     DATA_DIR,
+    DEFAULT_HISTORY,
     DEFAULT_SEASON,
     EMBED_MODEL_NAME,
     INDEX_META_PATH,
@@ -78,6 +79,52 @@ def _load_injuries(season: int) -> pl.DataFrame | None:
     except Exception as exc:
         print(f"Injury download failed ({exc}). Continuing without injury lines.")
         return None
+
+
+# Draft picks use Pro Football Reference team codes; stats use nflverse codes.
+_PFR_TEAMS = {
+    "GNB": "GB", "KAN": "KC", "NWE": "NE", "NOR": "NO", "SFO": "SF",
+    "TAM": "TB", "LVR": "LV", "OAK": "LV", "RAI": "LV", "LAR": "LA", "RAM": "LA",
+    "SDG": "LAC", "STL": "LA",
+}
+
+
+def _load_draft_map() -> dict[str, dict]:
+    """Draft year, round, pick, and team keyed by nflverse player id."""
+    import nflreadpy as nfl
+
+    try:
+        frame = _frame(nfl.load_draft_picks())
+    except Exception as exc:
+        print(f"Draft pick download failed ({exc}). Continuing without draft lines.")
+        return {}
+    found: dict[str, dict] = {}
+    for row in frame.iter_rows(named=True):
+        player_id = _clean(row.get("gsis_id"))
+        if not player_id:
+            continue
+        found[player_id] = {
+            "draft_season": int(_num(row.get("season"))),
+            "draft_round": int(_num(row.get("round"))),
+            "draft_pick": int(_num(row.get("pick"))),
+            "draft_team": _PFR_TEAMS.get(_clean(row.get("team")).upper(), _clean(row.get("team")).upper()),
+        }
+    return found
+
+
+def _draft_line(draft: dict | None, season: int) -> str:
+    if not draft:
+        return "Draft: undrafted or not listed."
+    year = draft["draft_season"]
+    text = (
+        f"Draft: {year} round {draft['draft_round']}, pick {draft['draft_pick']}"
+        f" by {draft['draft_team']}."
+    )
+    if year == season:
+        return f"{text} Rookie season, first-year player."
+    if year < season:
+        return f"{text} Year {season - year + 1} in the NFL."
+    return text
 
 
 def _col(df: pl.DataFrame, *names: str) -> str | None:
@@ -276,7 +323,12 @@ def _prepare_stats(season: int) -> list[dict]:
             f"No regular-season skill-position stats for {season}. "
             "Try another year, for example SEASON=2024 or SEASON=2026."
         )
-    return list(stats.iter_rows(named=True))
+    rows = list(stats.iter_rows(named=True))
+    # Newer nflreadpy releases name this column passing_interceptions.
+    for row in rows:
+        if row.get("interceptions") is None and "passing_interceptions" in row:
+            row["interceptions"] = row["passing_interceptions"]
+    return rows
 
 
 def _row_identity(row: dict) -> tuple[str, str, str, str]:
@@ -335,7 +387,7 @@ def _weekly_docs(rows: list[dict], injuries: dict[tuple[str, int], str], season:
     return docs
 
 
-def _season_docs(weekly_docs: list[dict], season: int) -> list[dict]:
+def _season_docs(weekly_docs: list[dict], season: int, drafts: dict[str, dict] | None = None) -> list[dict]:
     grouped: dict[str, list[dict]] = defaultdict(list)
     for doc in weekly_docs:
         grouped[doc["player_id"]].append(doc)
@@ -354,6 +406,7 @@ def _season_docs(weekly_docs: list[dict], season: int) -> list[dict]:
         text = (
             f"{latest['player_name']}, {latest['position']}, {role}, {latest['team']}, "
             f"{season} regular season. Team shown is the latest week in this index.\n"
+            f"{_draft_line((drafts or {}).get(player_id), season)}\n"
             f"Games with stats: {len(cards)}.\n"
             f"Season fantasy total: {_fmt(totals['ppr'])} PPR points.\n"
             f"Best week in this index: week {best['week']} "
@@ -568,6 +621,7 @@ def _write_meta(docs: list[dict], season: int) -> None:
         json.dumps(
             {
                 "season": season,
+                "seasons": sorted({doc["season"] for doc in docs if doc["doc_type"] == "season"}),
                 "documents": len(docs),
                 "by_type": dict(counts),
                 "embedding_model": EMBED_MODEL_NAME,
@@ -578,13 +632,30 @@ def _write_meta(docs: list[dict], season: int) -> None:
     )
 
 
-def build_corpus(season: int) -> list[dict]:
+def _season_cards(season: int, drafts: dict[str, dict]) -> tuple[list[dict], list[dict]]:
     print(f"Loading {season} player stats from nflverse")
     rows = _prepare_stats(season)
     injuries = _injury_map(_load_injuries(season))
     weekly = _weekly_docs(rows, injuries, season)
-    season_docs = _season_docs(weekly, season)
-    directory = _player_directory(season_docs)
+    return weekly, _season_docs(weekly, season, drafts)
+
+
+def build_corpus(season: int, history: int = 0) -> list[dict]:
+    """Index `season` plus `history` earlier seasons. News and reports attach to `season`."""
+    drafts = _load_draft_map()
+    weekly: list[dict] = []
+    season_docs: list[dict] = []
+    for year in range(season - history, season + 1):
+        try:
+            year_weekly, year_seasons = _season_cards(year, drafts)
+        except RuntimeError as exc:
+            if year == season:
+                raise
+            print(f"Skipping {year}: {exc}")
+            continue
+        weekly += year_weekly
+        season_docs += year_seasons
+    directory = _player_directory([doc for doc in season_docs if doc["season"] == season])
     news = _news_docs(directory, season)
     reports = _report_docs(directory, season)
     docs = weekly + season_docs + news + reports
@@ -598,8 +669,14 @@ def build_corpus(season: int) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the fantasy search index")
     parser.add_argument("--season", type=int, default=DEFAULT_SEASON)
+    parser.add_argument(
+        "--history",
+        type=int,
+        default=DEFAULT_HISTORY,
+        help="Earlier seasons to index for projection training and past-season search.",
+    )
     args = parser.parse_args()
-    docs = build_corpus(args.season)
+    docs = build_corpus(args.season, max(0, args.history))
     if not docs:
         raise SystemExit("No documents to index.")
     _write_indexes(docs)

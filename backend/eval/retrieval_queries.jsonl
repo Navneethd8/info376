@@ -1,0 +1,43 @@
+{"id": "n01", "kind": "named", "query": "Josh Allen passing and rushing touchdowns", "relevant": {"players": ["Josh Allen"]}}
+{"id": "n02", "kind": "named", "query": "Christian McCaffrey season fantasy total", "relevant": {"players": ["Christian McCaffrey"], "doc_types": ["season"]}}
+{"id": "n03", "kind": "named", "query": "Puka Nacua receiving yards", "relevant": {"players": ["Puka Nacua"]}}
+{"id": "n04", "kind": "named", "query": "Trey McBride tight end targets", "relevant": {"players": ["Trey McBride"]}}
+{"id": "n05", "kind": "named", "query": "Jahmyr Gibbs rushing yards", "relevant": {"players": ["Jahmyr Gibbs"]}}
+{"id": "n06", "kind": "named", "query": "Drake Maye week 10 stats", "relevant": {"players": ["Drake Maye"], "week": 10}}
+{"id": "n07", "kind": "named", "query": "Jaxon Smith-Njigba receptions", "relevant": {"players": ["Jaxon Smith-Njigba"]}}
+{"id": "n08", "kind": "named", "query": "how did Bijan Robinson do in week 6", "relevant": {"players": ["Bijan Robinson"], "week": 6}}
+{"id": "n09", "kind": "named", "query": "Ja'Marr Chase touchdowns", "relevant": {"players": ["Ja'Marr Chase"]}}
+{"id": "n10", "kind": "named", "query": "Kyle Pitts season", "relevant": {"players": ["Kyle Pitts"], "doc_types": ["season"]}}
+{"id": "n11", "kind": "named", "query": "Jonathan Taylor Colts running back", "relevant": {"players": ["Jonathan Taylor"]}}
+{"id": "n12", "kind": "named", "query": "Matthew Stafford interceptions", "relevant": {"players": ["Matthew Stafford"]}}
+{"id": "n13", "kind": "named", "query": "Amon-Ra St. Brown week 3", "relevant": {"players": ["Amon-Ra St. Brown"], "week": 3}}
+{"id": "n14", "kind": "named", "query": "Tyler Warren rookie tight end", "relevant": {"players": ["Tyler Warren"]}}
+{"id": "n15", "kind": "named", "query": "compare Caleb Williams and Trevor Lawrence", "relevant": {"players": ["Caleb Williams", "Trevor Lawrence"]}}
+{"id": "a01", "kind": "attribute", "query": "quarterbacks with rushing touchdowns", "relevant": {"positions": ["QB"], "min": {"rushing_tds": 1}}}
+{"id": "a02", "kind": "attribute", "query": "running backs with over 100 rushing yards in a game", "relevant": {"positions": ["RB"], "doc_types": ["weekly"], "min": {"rushing_yards": 100}}}
+{"id": "a03", "kind": "attribute", "query": "wide receivers with 10 or more targets", "relevant": {"positions": ["WR"], "doc_types": ["weekly"], "min": {"targets": 10}}}
+{"id": "a04", "kind": "attribute", "query": "tight ends who caught a touchdown", "relevant": {"positions": ["TE"], "min": {"receiving_tds": 1}}}
+{"id": "a05", "kind": "attribute", "query": "quarterback 300 passing yards game", "relevant": {"positions": ["QB"], "doc_types": ["weekly"], "min": {"passing_yards": 300}}}
+{"id": "a06", "kind": "attribute", "query": "boom week over 30 fantasy points", "relevant": {"doc_types": ["weekly"], "min": {"ppr": 30}}}
+{"id": "a07", "kind": "attribute", "query": "rookie wide receivers", "relevant": {"positions": ["WR"], "text": "Rookie season"}}
+{"id": "a08", "kind": "attribute", "query": "rookie running backs", "relevant": {"positions": ["RB"], "text": "Rookie season"}}
+{"id": "a09", "kind": "attribute", "query": "rookie quarterback", "relevant": {"positions": ["QB"], "text": "Rookie season"}}
+{"id": "a10", "kind": "attribute", "query": "wide receivers listed as questionable", "relevant": {"positions": ["WR"], "text": "Questionable"}}
+{"id": "a11", "kind": "attribute", "query": "running backs on the injury report questionable", "relevant": {"positions": ["RB"], "text": "Questionable"}}
+{"id": "a12", "kind": "attribute", "query": "players who did not participate in practice", "relevant": {"text": "Did Not Participate"}}
+{"id": "a13", "kind": "attribute", "query": "quarterback threw multiple interceptions", "relevant": {"positions": ["QB"], "doc_types": ["weekly"], "min": {"interceptions": 2}}}
+{"id": "a14", "kind": "attribute", "query": "running back with 1000 rushing yards this season", "relevant": {"positions": ["RB"], "doc_types": ["season"], "min": {"rushing_yards": 1000}}}
+{"id": "a15", "kind": "attribute", "query": "wide receivers with 100 receptions on the season", "relevant": {"positions": ["WR"], "doc_types": ["season"], "min": {"receptions": 100}}}
+{"id": "a16", "kind": "attribute", "query": "pass catching running back with lots of receptions", "relevant": {"positions": ["RB"], "doc_types": ["weekly"], "min": {"receptions": 6}}}
+{"id": "a17", "kind": "attribute", "query": "tight end with 100 receiving yards", "relevant": {"positions": ["TE"], "doc_types": ["weekly"], "min": {"receiving_yards": 100}}}
+{"id": "a18", "kind": "attribute", "query": "streaming tight ends with a good receiving week", "relevant": {"positions": ["TE"], "doc_types": ["weekly"], "min": {"ppr": 12}}}
+{"id": "a19", "kind": "attribute", "query": "multi touchdown game wide receiver", "relevant": {"positions": ["WR"], "doc_types": ["weekly"], "min": {"receiving_tds": 2}}}
+{"id": "a20", "kind": "attribute", "query": "Chiefs receivers", "relevant": {"positions": ["WR", "TE"], "teams": ["KC"]}}
+{"id": "a21", "kind": "attribute", "query": "Lions running backs", "relevant": {"positions": ["RB"], "teams": ["DET"]}}
+{"id": "a22", "kind": "attribute", "query": "Bills quarterback", "relevant": {"positions": ["QB"], "teams": ["BUF"]}}
+{"id": "a23", "kind": "filtered", "query": "best fantasy performances", "filters": {"position": "RB", "week": 12}, "relevant": {"positions": ["RB"], "week": 12, "min": {"ppr": 20}}}
+{"id": "a24", "kind": "filtered", "query": "high volume targets", "filters": {"position": "WR", "week": 8}, "relevant": {"positions": ["WR"], "week": 8, "min": {"targets": 9}}}
+{"id": "a25", "kind": "filtered", "query": "rushing touchdowns", "filters": {"position": "QB"}, "relevant": {"positions": ["QB"], "min": {"rushing_tds": 1}}}
+{"id": "a26", "kind": "filtered", "query": "top season scorers", "filters": {"position": "TE"}, "relevant": {"positions": ["TE"], "doc_types": ["season"], "min": {"ppr": 150}}}
+{"id": "a27", "kind": "filtered", "query": "injured questionable", "filters": {"team": "SF"}, "relevant": {"teams": ["SF"], "text": "Questionable"}}
+{"id": "a28", "kind": "filtered", "query": "first round draft pick rookie", "filters": {"position": "WR"}, "relevant": {"positions": ["WR"], "doc_types": ["season"], "text": ["Rookie season", "round 1, pick"]}}

@@ -4,7 +4,7 @@ ANA now includes a local search/RAG layer and a roster-aware recommendation prot
 
 ## Implemented
 
-- Corpus build in `backend/app/ingest.py`: regular-season weekly cards for QB, RB, WR, and TE from nflverse, season summaries, available injury data, an ESPN news snapshot, and optional Markdown reports.
+- Corpus build in `backend/app/ingest.py`: regular-season weekly cards for QB, RB, WR, and TE from nflverse (2025 plus 2023–2024 history by default), season summaries with draft and rookie info, available injury data, an ESPN news snapshot, and optional Markdown reports.
 - Local `all-MiniLM-L6-v2` embeddings in Chroma and BM25 over the shared corpus.
 - Hybrid retrieval, metadata filters, and fantasy terminology expansion in `backend/app/retrieve.py`.
 - OpenRouter RAG with roster context and an optional local Google News RSS tool.
@@ -14,6 +14,7 @@ ANA now includes a local search/RAG layer and a roster-aware recommendation prot
 - One-for-one trade analysis that only returns exchanges with a positive optimized-lineup improvement for both rosters.
 - FastAPI endpoints for search, Ask, player lookup, status, Start/Sit, Waivers, and Trades.
 - React UI with Search & Ask, Start / Sit, Waivers, and Trades tabs, plus the existing roster controls.
+- Evaluation suite in `backend/eval`: retrieval metrics on 43 rule-labeled queries, walk-forward projection error against baselines, and a simulated-league backtest of start/sit, waivers, and trades.
 - Unit tests in `backend/tests` for projection feature timing, the fallback and gradient-boosting model, recommendations, and API routes.
 
 ## Known limitations and remaining work
@@ -22,7 +23,7 @@ ANA now includes a local search/RAG layer and a roster-aware recommendation prot
 - The model uses the project's PPR formula and standard lineup slots. League-specific scoring, lineup rules, roster sizes, and transaction rules are not configurable.
 - Waiver candidates and the second manager's roster must be entered by the user; the app does not connect to fantasy league platforms.
 - The corpus currently comes from the configured nflverse season plus news and optional reports. FantasyFootballAnalytics and Big Data Bowl data are not integrated.
-- Recommendation evaluation metrics and plots, the final report, and presentation/video deliverables are not included.
+- The final report and presentation/video deliverables are not included. Evaluation is in `backend/eval` (see `backend/eval/README.md`). It found that BM25 alone beats the current 0.4/0.6 hybrid weighting, that the GBM only narrowly beats a season-average baseline, and that suggested trades rarely help both sides.
 
 ## How to extend it
 

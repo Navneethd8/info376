@@ -19,6 +19,8 @@ EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
 COLLECTION_NAME = "players"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_SEASON = int(os.getenv("SEASON", "2025"))
+# Earlier seasons indexed alongside SEASON. They give the projection model more training weeks.
+DEFAULT_HISTORY = int(os.getenv("HISTORY_SEASONS", "2"))
 OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "baidu/ernie-5.5-flash-preview:free")
 
 SKILL_POSITIONS = ("QB", "RB", "WR", "TE")
