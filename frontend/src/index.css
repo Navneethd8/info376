@@ -935,6 +935,7 @@ a {
 }
 
 .bench-chip {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -943,6 +944,22 @@ a {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   padding: 4px 6px 4px 10px;
+}
+
+.rail-x {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1.05rem;
+  line-height: 1;
+  padding: 4px 6px;
+  opacity: 0.75;
+}
+
+.rail-x:hover {
+  color: var(--chalk);
+  opacity: 1;
 }
 
 .bench-main {

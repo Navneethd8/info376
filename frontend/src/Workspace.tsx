@@ -657,7 +657,7 @@ export default function Workspace({ onHome }: WorkspaceProps) {
                     </button>
                     <button
                       type="button"
-                      className="pitch-x"
+                      className="rail-x"
                       onClick={() => removePlayer(player.player_id)}
                       aria-label={`Remove ${player.player_name}`}
                     >
@@ -720,11 +720,13 @@ export default function Workspace({ onHome }: WorkspaceProps) {
                     </div>
                     <button
                       type="button"
+                      className="rail-x"
                       onClick={() =>
                         setAvailablePlayers((current) =>
                           current.filter((item) => item.player_id !== player.player_id),
                         )
                       }
+                      aria-label={`Remove ${player.player_name}`}
                     >
                       ×
                     </button>
@@ -788,11 +790,13 @@ export default function Workspace({ onHome }: WorkspaceProps) {
                     </div>
                     <button
                       type="button"
+                      className="rail-x"
                       onClick={() =>
                         setOpponentRoster((current) =>
                           current.filter((item) => item.player_id !== player.player_id),
                         )
                       }
+                      aria-label={`Remove ${player.player_name}`}
                     >
                       ×
                     </button>
