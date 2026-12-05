@@ -1,15 +1,34 @@
+import asyncio
 import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
 from app.config import OPENROUTER_MODEL
+from app.projections import get_projections, projection_status
 from app.rag import chat, generate, llm_configured
 from app.recommendations import start_sit, trades, waivers
 from app.retrieve import find_players, index_status, roster_documents, search
 
-app = FastAPI(title="ANA Fantasy Recommendations")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    async def _warm_projections() -> None:
+        try:
+            await asyncio.to_thread(get_projections)
+        except Exception:
+            pass
+
+    warm_task = asyncio.create_task(_warm_projections())
+    try:
+        yield
+    finally:
+        warm_task.cancel()
+
+
+app = FastAPI(title="ANA Fantasy Recommendations", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -163,11 +182,28 @@ def _roster_payload(body: QueryRequest) -> list[dict]:
 @app.get("/api/status")
 def status() -> dict:
     meta = index_status()
+    projections = projection_status()
     return {
         **meta,
         "llm_configured": llm_configured(),
         "model": os.getenv("OPENROUTER_MODEL", OPENROUTER_MODEL),
+        "projections_ready": bool(projections.get("ready")),
+        "projections": projections,
     }
+
+
+@app.get("/api/projections/status")
+def projections_status_route() -> dict:
+    return projection_status()
+
+
+@app.post("/api/projections/warm")
+def warm_projections_route() -> dict:
+    try:
+        projections = get_projections()
+        return projection_status() | {"players": len(projections)}
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @app.post("/api/search")

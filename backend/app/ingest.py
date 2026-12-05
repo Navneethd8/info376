@@ -13,10 +13,12 @@ from app.config import (
     CHROMA_DIR,
     COLLECTION_NAME,
     CORPUS_PATH,
+    CORPUS_POSITIONS,
     DATA_DIR,
     DEFAULT_HISTORY,
     DEFAULT_SEASON,
     EMBED_MODEL_NAME,
+    IDP_POSITIONS,
     INDEX_META_PATH,
     REPORTS_DIR,
     SKILL_POSITIONS,
@@ -30,7 +32,24 @@ POSITION_NAMES = {
     "RB": "running back",
     "WR": "wide receiver",
     "TE": "tight end",
+    "K": "kicker",
+    "P": "punter",
+    "DE": "defensive end",
+    "DT": "defensive tackle",
+    "NT": "nose tackle",
+    "DL": "defensive lineman",
+    "LB": "linebacker",
+    "ILB": "inside linebacker",
+    "OLB": "outside linebacker",
+    "MLB": "middle linebacker",
+    "CB": "cornerback",
+    "DB": "defensive back",
+    "S": "safety",
+    "SS": "strong safety",
+    "FS": "free safety",
+    "DST": "team defense",
 }
+POSITION_ALIASES = {"SAF": "S"}
 
 
 def _frame(df) -> pl.DataFrame:
@@ -173,20 +192,88 @@ def _optional_num(value) -> float | None:
     return number
 
 
-def _ppr(row: dict) -> float:
-    listed = _optional_num(row.get("fantasy_points_ppr"))
-    if listed is not None:
-        return listed
-    return (
-        _num(row.get("passing_yards")) / 25
-        + _num(row.get("passing_tds")) * 4
-        - _num(row.get("interceptions")) * 2
-        + _num(row.get("rushing_yards")) / 10
-        + _num(row.get("rushing_tds")) * 6
-        + _num(row.get("receptions"))
-        + _num(row.get("receiving_yards")) / 10
-        + _num(row.get("receiving_tds")) * 6
+def _normalize_position(position: str) -> str:
+    text = _clean(position).upper()
+    return POSITION_ALIASES.get(text, text)
+
+
+def _kicker_points(row: dict) -> float:
+    made = (
+        _num(row.get("fg_made_0_19"))
+        + _num(row.get("fg_made_20_29"))
+        + _num(row.get("fg_made_30_39"))
+        + _num(row.get("fg_made_40_49"))
+        + _num(row.get("fg_made_50_59"))
+        + _num(row.get("fg_made_60_"))
     )
+    distance_score = (
+        _num(row.get("fg_made_0_19")) * 3
+        + _num(row.get("fg_made_20_29")) * 3
+        + _num(row.get("fg_made_30_39")) * 3
+        + _num(row.get("fg_made_40_49")) * 4
+        + _num(row.get("fg_made_50_59")) * 5
+        + _num(row.get("fg_made_60_")) * 5
+    )
+    if made <= 0 and _num(row.get("fg_made")) > 0:
+        distance_score = _num(row.get("fg_made")) * 3
+    return distance_score + _num(row.get("pat_made"))
+
+
+def _idp_points(row: dict) -> float:
+    return (
+        _num(row.get("def_tackles_solo"))
+        + _num(row.get("def_tackle_assists")) * 0.5
+        + _num(row.get("def_tackles_for_loss"))
+        + _num(row.get("def_sacks")) * 2
+        + _num(row.get("def_interceptions")) * 2
+        + _num(row.get("def_pass_defended"))
+        + _num(row.get("def_fumbles_forced"))
+        + _num(row.get("def_fumbles"))
+        + _num(row.get("def_tds")) * 6
+        + _num(row.get("def_safeties")) * 2
+    )
+
+
+def _dst_points(row: dict) -> float:
+    return (
+        _num(row.get("def_sacks"))
+        + _num(row.get("def_interceptions")) * 2
+        + _num(row.get("def_fumbles")) * 2
+        + _num(row.get("def_tds")) * 6
+        + _num(row.get("def_safeties")) * 2
+        + _num(row.get("def_punt_blocks")) * 2
+        + _num(row.get("def_fg_blocks")) * 2
+        + _num(row.get("def_pat_blocks")) * 2
+    )
+
+
+def _ppr(row: dict) -> float:
+    position = _normalize_position(str(row.get("position") or ""))
+    if position in SKILL_POSITIONS:
+        listed = _optional_num(row.get("fantasy_points_ppr"))
+        if listed is not None:
+            return listed
+        return (
+            _num(row.get("passing_yards")) / 25
+            + _num(row.get("passing_tds")) * 4
+            - _num(row.get("interceptions")) * 2
+            + _num(row.get("rushing_yards")) / 10
+            + _num(row.get("rushing_tds")) * 6
+            + _num(row.get("receptions"))
+            + _num(row.get("receiving_yards")) / 10
+            + _num(row.get("receiving_tds")) * 6
+        )
+    if position == "K":
+        return _kicker_points(row)
+    if position == "P":
+        # nflverse does not expose standard punter fantasy stats; keep a participation mark.
+        return 1.0
+    if position == "DST":
+        return _dst_points(row)
+    if position in IDP_POSITIONS or position in POSITION_ALIASES:
+        return _idp_points(row)
+    listed = _optional_num(row.get("fantasy_points_ppr"))
+    return listed if listed is not None else 0.0
 
 
 def _stats_blob(row: dict) -> dict:
@@ -203,6 +290,19 @@ def _stats_blob(row: dict) -> dict:
         "receptions": _num(row.get("receptions")),
         "receiving_yards": _num(row.get("receiving_yards")),
         "receiving_tds": _num(row.get("receiving_tds")),
+        "fg_made": _num(row.get("fg_made")),
+        "fg_att": _num(row.get("fg_att")),
+        "pat_made": _num(row.get("pat_made")),
+        "def_tackles_solo": _num(row.get("def_tackles_solo")),
+        "def_tackle_assists": _num(row.get("def_tackle_assists")),
+        "def_tackles_for_loss": _num(row.get("def_tackles_for_loss")),
+        "def_sacks": _num(row.get("def_sacks")),
+        "def_interceptions": _num(row.get("def_interceptions")),
+        "def_pass_defended": _num(row.get("def_pass_defended")),
+        "def_fumbles_forced": _num(row.get("def_fumbles_forced")),
+        "def_fumbles": _num(row.get("def_fumbles")),
+        "def_tds": _num(row.get("def_tds")),
+        "def_safeties": _num(row.get("def_safeties")),
         "ppr": row["_ppr"] if "_ppr" in row else _ppr(row),
     }
 
@@ -214,7 +314,7 @@ def _count(value: float, singular: str, plural: str | None = None) -> str:
 
 def _stat_lines(row: dict) -> list[str]:
     lines = []
-    position = _clean(row.get("position"))
+    position = _normalize_position(str(row.get("position") or ""))
     attempts = _num(row.get("attempts"))
     carries = _num(row.get("carries"))
     targets = _num(row.get("targets"))
@@ -243,6 +343,23 @@ def _stat_lines(row: dict) -> list[str]:
             f"{_count(targets, 'target')}, {_count(_num(row.get('receptions')), 'reception')}, "
             f"{_count(_num(row.get('receiving_yards')), 'yard')}, "
             f"{_count(_num(row.get('receiving_tds')), 'touchdown')}.{share_text}"
+        )
+    if position == "K" or _num(row.get("fg_att")) > 0 or _num(row.get("pat_made")) > 0:
+        lines.append(
+            "Kicking: "
+            f"{_fmt(_num(row.get('fg_made')))} of {_fmt(_num(row.get('fg_att')))} field goals, "
+            f"{_count(_num(row.get('pat_made')), 'extra point')}."
+        )
+    if position == "P":
+        lines.append("Punting: active for this week (participation mark for ranking).")
+    if position in IDP_POSITIONS or position == "DST" or _num(row.get("def_tackles_solo")) > 0 or _num(row.get("def_sacks")) > 0:
+        lines.append(
+            "Defense: "
+            f"{_count(_num(row.get('def_tackles_solo')), 'solo tackle')}, "
+            f"{_count(_num(row.get('def_tackle_assists')), 'assisted tackle')}, "
+            f"{_count(_num(row.get('def_sacks')), 'sack')}, "
+            f"{_count(_num(row.get('def_interceptions')), 'interception')}, "
+            f"{_count(_num(row.get('def_pass_defended')), 'pass defended')}."
         )
     return lines
 
@@ -314,13 +431,13 @@ def _prepare_stats(season: int) -> list[dict]:
     position_col = _col(stats, "position")
     if not position_col:
         raise RuntimeError("Player stats are missing a position column.")
-    stats = stats.filter(pl.col(position_col).is_in(list(SKILL_POSITIONS)))
+    stats = stats.filter(pl.col(position_col).is_in(list(CORPUS_POSITIONS)))
     season_type_col = _col(stats, "season_type", "game_type")
     if season_type_col:
         stats = stats.filter(pl.col(season_type_col) == "REG")
     if stats.is_empty():
         raise RuntimeError(
-            f"No regular-season skill-position stats for {season}. "
+            f"No regular-season fantasy-position stats for {season}. "
             "Try another year, for example SEASON=2024 or SEASON=2026."
         )
     rows = list(stats.iter_rows(named=True))
@@ -328,13 +445,78 @@ def _prepare_stats(season: int) -> list[dict]:
     for row in rows:
         if row.get("interceptions") is None and "passing_interceptions" in row:
             row["interceptions"] = row["passing_interceptions"]
+        row["position"] = _normalize_position(str(row.get("position") or ""))
     return rows
+
+
+def _load_team_stats(season: int) -> pl.DataFrame:
+    import inspect
+
+    import nflreadpy as nfl
+
+    fn = nfl.load_team_stats
+    params = inspect.signature(fn).parameters
+    kwargs: dict = {}
+    if "seasons" in params:
+        kwargs["seasons"] = [season]
+    if "summary_level" in params:
+        kwargs["summary_level"] = "week"
+    return _frame(fn(**kwargs) if kwargs else fn([season]))
+
+
+def _dst_weekly_docs(season: int) -> list[dict]:
+    try:
+        frame = _load_team_stats(season)
+    except Exception as exc:
+        print(f"Team stats download failed ({exc}). Continuing without DST cards.")
+        return []
+    season_type_col = _col(frame, "season_type", "game_type")
+    if season_type_col:
+        frame = frame.filter(pl.col(season_type_col) == "REG")
+    docs = []
+    for row in frame.iter_rows(named=True):
+        team = _clean(row.get("team")).upper()
+        week = int(_num(row.get("week")))
+        if not team or week <= 0:
+            continue
+        row = dict(row)
+        row["position"] = "DST"
+        row["player_id"] = f"DST-{team}"
+        row["player_display_name"] = f"{team} DST"
+        row["recent_team"] = team
+        row["_ppr"] = _dst_points(row)
+        row["_stats"] = _stats_blob(row)
+        opponent = _clean(row.get("opponent_team"))
+        versus = f" vs {opponent}" if opponent else ""
+        body = "\n".join(_stat_lines(row))
+        text = (
+            f"{team} DST, team defense, {team}, {season} week {week}{versus}.\n"
+            f"Injury report: none listed.\n"
+            f"{body}\n"
+            f"Fantasy: {_fmt(row['_ppr'])} DST points."
+        )
+        docs.append(
+            _doc(
+                f"{season}-w{week}-DST-{team}",
+                text,
+                player_id=row["player_id"],
+                player_name=row["player_display_name"],
+                position="DST",
+                team=team,
+                week=week,
+                season=season,
+                doc_type="weekly",
+                opponent_team=opponent,
+                stats=row["_stats"],
+            )
+        )
+    return docs
 
 
 def _row_identity(row: dict) -> tuple[str, str, str, str]:
     player_id = _clean(row.get("player_id") or row.get("gsis_id"))
     name = _clean(row.get("player_display_name") or row.get("player_name"))
-    position = _clean(row.get("position")).upper()
+    position = _normalize_position(str(row.get("position") or ""))
     team = _clean(row.get("recent_team") or row.get("team")).upper()
     return player_id, name, position, team
 
@@ -638,6 +820,9 @@ def _season_cards(season: int, drafts: dict[str, dict]) -> tuple[list[dict], lis
     rows = _prepare_stats(season)
     injuries = _injury_map(_load_injuries(season))
     weekly = _weekly_docs(rows, injuries, season)
+    dst_weekly = _dst_weekly_docs(season)
+    print(f"Added {len(dst_weekly)} DST weekly cards for {season}")
+    weekly = weekly + dst_weekly
     return weekly, _season_docs(weekly, season, drafts)
 
 

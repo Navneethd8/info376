@@ -7,6 +7,15 @@ type Status = {
   season?: number | null;
   llm_configured?: boolean;
   model?: string;
+  projections_ready?: boolean;
+};
+
+type ProjectionWarmStatus = {
+  ready: boolean;
+  phase: string;
+  message: string;
+  players: number;
+  error?: string | null;
 };
 
 type ChatMessage = {
@@ -48,9 +57,11 @@ type StartSitResponse = {
   projected_improvement: number;
   moves: { start: RecommendationPlayer; sit: RecommendationPlayer | null }[];
   warnings: string[];
+  filled_from_pool?: boolean;
+  recommended_bench?: RecommendationPlayer[];
 };
 
-const ROSTER_KEY = "ana-roster-v4";
+const ROSTER_KEY = "ana-roster-v5";
 const CHAT_KEY = "ana-chat-v1";
 const BENCH_LIMIT = 8;
 
@@ -118,10 +129,7 @@ function openSlot(position: string, roster: RosterPlayer[], preferred?: string |
     }
   }
   const slot = FIELD_SLOTS.find(
-    (item) =>
-      item.unit === "offense" &&
-      !taken.has(item.id) &&
-      (item.accepts as readonly string[]).includes(position),
+    (item) => !taken.has(item.id) && (item.accepts as readonly string[]).includes(position),
   );
   return slot?.id ?? null;
 }
@@ -152,13 +160,58 @@ function normalizeRoster(players: RosterPlayer[]): RosterPlayer[] {
 function loadRoster(): RosterPlayer[] {
   try {
     const raw = localStorage.getItem(ROSTER_KEY);
-    if (raw === null) return SAMPLE_ROSTER;
+    if (raw === null) return [];
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return SAMPLE_ROSTER;
+    if (!Array.isArray(parsed)) return [];
     return normalizeRoster(parsed);
   } catch {
-    return SAMPLE_ROSTER;
+    return [];
   }
+}
+
+function rosterFromRecommendation(
+  result: StartSitResponse,
+  current: RosterPlayer[] = [],
+): RosterPlayer[] {
+  const byId = new Map(current.map((player) => [player.player_id, player]));
+  const starters: RosterPlayer[] = [];
+  for (const slot of result.recommended_lineup.slots) {
+    const recommended = slot.player;
+    if (!recommended) continue;
+    const existing = byId.get(recommended.player_id);
+    starters.push({
+      player_id: recommended.player_id,
+      player_name: existing?.player_name || recommended.player_name,
+      position: existing?.position || recommended.position,
+      team: existing?.team || recommended.team,
+      slot: "START",
+      slotId: slot.slot,
+    });
+    byId.delete(recommended.player_id);
+  }
+  const leftoverBench = [...byId.values()];
+  const suggestedBench = (result.recommended_bench || []).filter(
+    (player) => !starters.some((starter) => starter.player_id === player.player_id),
+  );
+  const benchSource = result.filled_from_pool
+    ? [
+        ...suggestedBench.map((player) => ({
+          player_id: player.player_id,
+          player_name: player.player_name,
+          position: player.position,
+          team: player.team,
+          slot: "BN" as const,
+          slotId: "BN",
+        })),
+        ...leftoverBench,
+      ]
+    : leftoverBench;
+  const bench = benchSource.slice(0, BENCH_LIMIT).map((player) => ({
+    ...player,
+    slot: "BN" as const,
+    slotId: "BN",
+  }));
+  return [...starters, ...bench];
 }
 
 function loadChat(): ChatMessage[] {
@@ -193,6 +246,19 @@ function formatPpr(value: number): string {
   return `${value.toFixed(1)} PPR`;
 }
 
+const WARM_PHASES = [
+  { id: "loading_docs", label: "Load corpus" },
+  { id: "features", label: "Matchup features" },
+  { id: "training", label: "Fit GBM" },
+  { id: "scoring", label: "Score players" },
+  { id: "ready", label: "Ready" },
+] as const;
+
+function warmPhaseIndex(phase: string): number {
+  const index = WARM_PHASES.findIndex((item) => item.id === phase);
+  return index >= 0 ? index : 0;
+}
+
 type WorkspaceProps = {
   onHome: () => void;
 };
@@ -217,13 +283,55 @@ export default function Workspace({ onHome }: WorkspaceProps) {
   const [optimizeBusy, setOptimizeBusy] = useState(false);
   const [optimizeError, setOptimizeError] = useState("");
   const [startSitResult, setStartSitResult] = useState<StartSitResponse | null>(null);
+  const [projectionWarm, setProjectionWarm] = useState<ProjectionWarmStatus | null>(null);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const fillTokenRef = useRef(0);
 
   useEffect(() => {
+    let cancelled = false;
+
+    function applyWarm(body: Partial<ProjectionWarmStatus> & { ready?: boolean }) {
+      if (cancelled) return;
+      setProjectionWarm({
+        ready: Boolean(body.ready),
+        phase: body.phase || (body.ready ? "ready" : "idle"),
+        message: body.message || (body.ready ? "Projections ready." : "Warming projections…"),
+        players: Number(body.players) || 0,
+        error: body.error,
+      });
+    }
+
     fetch("/api/status")
       .then((response) => response.json())
-      .then(setStatus)
-      .catch(() => setStatus(null));
+      .then((body) => {
+        if (cancelled) return;
+        setStatus(body);
+        if (body?.projections) applyWarm(body.projections);
+      })
+      .catch(() => {
+        if (!cancelled) setStatus(null);
+      });
+
+    // Cold projections take ~40s; warm in the background and poll progress for the loader.
+    fetch("/api/projections/warm", { method: "POST" })
+      .then((response) => response.json())
+      .then(applyWarm)
+      .catch(() => undefined);
+
+    const poll = window.setInterval(() => {
+      fetch("/api/projections/status")
+        .then((response) => response.json())
+        .then((body) => {
+          applyWarm(body);
+          if (body.ready) window.clearInterval(poll);
+        })
+        .catch(() => undefined);
+    }, 700);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(poll);
+    };
   }, []);
 
   useEffect(() => {
@@ -289,9 +397,20 @@ export default function Workspace({ onHome }: WorkspaceProps) {
     setOpponentQuery("");
   }
 
+  async function revealRoster(players: RosterPlayer[]) {
+    const token = ++fillTokenRef.current;
+    setRoster([]);
+    for (let index = 0; index < players.length; index += 1) {
+      if (fillTokenRef.current !== token) return;
+      setRoster(players.slice(0, index + 1));
+      await new Promise((resolve) => window.setTimeout(resolve, 90));
+    }
+  }
+
   async function runStartSit() {
     setOptimizeBusy(true);
     setOptimizeError("");
+    const emptyField = roster.every((player) => player.slot !== "START");
     try {
       const response = await fetch("/api/start-sit", {
         method: "POST",
@@ -303,6 +422,9 @@ export default function Workspace({ onHome }: WorkspaceProps) {
         throw new Error(typeof body.detail === "string" ? body.detail : "Start/Sit failed");
       }
       setStartSitResult(body);
+      if (emptyField || body.filled_from_pool) {
+        await revealRoster(rosterFromRecommendation(body));
+      }
     } catch (err) {
       setStartSitResult(null);
       setOptimizeError(err instanceof Error ? err.message : "Start/Sit failed");
@@ -313,30 +435,7 @@ export default function Workspace({ onHome }: WorkspaceProps) {
 
   function applyRecommendedLineup() {
     if (!startSitResult) return;
-    setRoster((current) => {
-      const byId = new Map(current.map((player) => [player.player_id, player]));
-      const starters: RosterPlayer[] = [];
-      for (const slot of startSitResult.recommended_lineup.slots) {
-        const recommended = slot.player;
-        if (!recommended) continue;
-        const existing = byId.get(recommended.player_id);
-        starters.push({
-          player_id: recommended.player_id,
-          player_name: existing?.player_name || recommended.player_name,
-          position: existing?.position || recommended.position,
-          team: existing?.team || recommended.team,
-          slot: "START",
-          slotId: slot.slot,
-        });
-        byId.delete(recommended.player_id);
-      }
-      const bench = [...byId.values()].slice(0, BENCH_LIMIT).map((player) => ({
-        ...player,
-        slot: "BN" as const,
-        slotId: "BN",
-      }));
-      return [...starters, ...bench];
-    });
+    void revealRoster(rosterFromRecommendation(startSitResult, roster));
   }
 
   async function sendChat(nextQuery = query) {
@@ -400,9 +499,50 @@ export default function Workspace({ onHome }: WorkspaceProps) {
 
   const bench = roster.filter((player) => player.slot !== "START");
   const starterCount = roster.filter((player) => player.slot === "START").length;
+  const projectionsReady = projectionWarm?.ready === true;
+  const showWarmOverlay = projectionWarm !== null && !projectionWarm.ready;
+  const warmStep = warmPhaseIndex(projectionWarm?.phase || "idle");
+  const scoringShare =
+    projectionWarm?.phase === "scoring"
+      ? Math.min(35, Math.round(((projectionWarm.players || 0) / 860) * 35))
+      : 0;
+  const warmProgress = projectionsReady
+    ? 100
+    : Math.min(96, Math.round(((warmStep + 1) / WARM_PHASES.length) * 55) + scoringShare);
 
   return (
     <div className="pitch-shell">
+      {showWarmOverlay && projectionWarm && (
+        <div className="warm-overlay" role="status" aria-live="polite">
+          <div className="warm-card">
+            <div className="warm-stripes" aria-hidden="true" />
+            <p className="warm-kicker">Model warm-up</p>
+            <h2>Building weekly projections</h2>
+            <p className="warm-copy">{projectionWarm.message}</p>
+            <div className="warm-track" aria-hidden="true">
+              <div className="warm-fill" style={{ width: `${warmProgress}%` }} />
+            </div>
+            <ol className="warm-steps">
+              {WARM_PHASES.map((phase, index) => (
+                <li
+                  key={phase.id}
+                  className={
+                    index < warmStep ? "done" : index === warmStep ? "active" : undefined
+                  }
+                >
+                  {phase.label}
+                </li>
+              ))}
+            </ol>
+            {projectionWarm.error ? (
+              <p className="callout">{projectionWarm.error}</p>
+            ) : (
+              <p className="warm-note">First load can take about 40 seconds. Later opens are instant.</p>
+            )}
+          </div>
+        </div>
+      )}
+
       <header className="pitch-topbar">
         <button type="button" className="home-link dark" onClick={onHome}>
           ANA
@@ -414,6 +554,13 @@ export default function Workspace({ onHome }: WorkspaceProps) {
           <span>{bench.length} bench</span>
           <span className={status?.ready ? "good" : ""}>
             {status?.ready ? `${status.documents ?? 0} docs` : "index off"}
+          </span>
+          <span className={projectionsReady ? "good" : ""}>
+            {projectionsReady
+              ? `${projectionWarm?.players || "—"} projections`
+              : projectionWarm
+                ? "warming model…"
+                : "checking model…"}
           </span>
           <span className={status?.llm_configured ? "good" : ""}>
             {status?.llm_configured ? "assistant on" : "assistant off"}
@@ -666,12 +813,20 @@ export default function Workspace({ onHome }: WorkspaceProps) {
               <button
                 type="button"
                 className="optimize-btn large"
-                disabled={optimizeBusy || roster.length === 0}
+                disabled={optimizeBusy || !projectionsReady}
                 onClick={runStartSit}
               >
-                {optimizeBusy ? "Optimizing…" : "Optimize lineup"}
+                {optimizeBusy
+                  ? "Optimizing…"
+                  : !projectionsReady
+                    ? "Warming model…"
+                    : roster.every((player) => player.slot !== "START")
+                      ? "Fill best lineup"
+                      : "Optimize lineup"}
               </button>
-              {startSitResult && startSitResult.projected_improvement > 0 && (
+              {startSitResult &&
+                startSitResult.projected_improvement > 0 &&
+                !startSitResult.filled_from_pool && (
                 <button type="button" className="apply-btn" onClick={applyRecommendedLineup}>
                   Apply to field
                 </button>
@@ -797,7 +952,7 @@ export default function Workspace({ onHome }: WorkspaceProps) {
                 }
               }}
               placeholder="Ask ANA about your lineup…"
-              rows={3}
+              rows={1}
             />
             <button type="submit" disabled={busy || !query.trim()}>
               {busy ? "…" : "Send"}

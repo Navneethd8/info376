@@ -1,6 +1,7 @@
 import json
 import math
 import re
+import threading
 from collections import defaultdict
 from typing import Any
 
@@ -17,6 +18,19 @@ STAT_FEATURES = (
     "receptions",
     "receiving_yards",
     "receiving_tds",
+    "fg_made",
+    "fg_att",
+    "pat_made",
+    "def_tackles_solo",
+    "def_tackle_assists",
+    "def_tackles_for_loss",
+    "def_sacks",
+    "def_interceptions",
+    "def_pass_defended",
+    "def_fumbles_forced",
+    "def_fumbles",
+    "def_tds",
+    "def_safeties",
 )
 MIN_TRAINING_SAMPLES = 40
 TEST_FRACTION = 0.2
@@ -26,6 +40,22 @@ _cached_mtime: int | None = None
 _cached_docs: list[dict[str, Any]] | None = None
 _cached_projections: dict[str, dict[str, Any]] | None = None
 _cached_schedule: dict[tuple[int, int], dict[str, str]] = {}
+_projection_lock = threading.Lock()
+_projection_status: dict[str, Any] = {
+    "ready": False,
+    "phase": "idle",
+    "message": "Projections not loaded yet.",
+    "players": 0,
+    "error": None,
+}
+
+
+def _set_projection_status(**updates: Any) -> None:
+    _projection_status.update(updates)
+
+
+def projection_status() -> dict[str, Any]:
+    return dict(_projection_status)
 
 
 def _number(value: Any) -> float:
@@ -280,65 +310,124 @@ def _rolling_average(history: list[dict[str, Any]]) -> float:
 
 def get_projections() -> dict[str, dict[str, Any]]:
     global _cached_projections
-    docs = _load_weekly_docs()
     if _cached_projections is not None:
-        return _cached_projections
-    if not docs:
-        raise ValueError("The corpus has no usable weekly player statistics.")
-
-    target_season = max(doc["season"] for doc in docs)
-    target_week = max(doc["week"] for doc in docs if doc["season"] == target_season) + 1
-    defense_events = build_defense_events(docs)
-    opponents = schedule_opponents(target_season, target_week)
-    rows = _training_rows(docs)
-    temporal_train, temporal_test = chronological_split(rows)
-    model = vectorizer = None
-    if len(temporal_train) >= MIN_TRAINING_SAMPLES:
-        vectorizer, model = _fit_predictor(rows)
-
-    by_player: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for doc in docs:
-        by_player[str(doc["player_id"])].append(doc)
-    projections: dict[str, dict[str, Any]] = {}
-    for player_id, history in by_player.items():
-        history.sort(key=lambda doc: (doc["season"], doc["week"]))
-        latest = history[-1]
-        team = str(latest.get("team") or "").upper()
-        opponent = opponents.get(team, "")
-        feature = _features(
-            history,
-            target_season,
-            target_week,
-            opponent=opponent,
-            defense_events=defense_events,
+        _set_projection_status(
+            ready=True,
+            phase="ready",
+            message="Projections ready.",
+            players=len(_cached_projections),
+            error=None,
         )
-        baseline = _rolling_average(history)
-        projected = baseline
-        method = "rolling_average"
-        if model is not None and vectorizer is not None:
-            estimate = float(model.predict(vectorizer.transform([feature]))[0])
-            if math.isfinite(estimate):
-                projected = max(0.0, estimate)
-                method = "gradient_boosting"
-        projections[player_id] = {
-            "player_id": player_id,
-            "player_name": latest.get("player_name") or "",
-            "position": latest.get("position") or "",
-            "team": latest.get("team") or "",
-            "opponent_team": opponent,
-            "opp_pos_ppr_allowed_5": round(float(feature["opp_pos_ppr_allowed_5"]), 3),
-            "projected_ppr": round(projected, 3),
-            "rolling_average_ppr": round(baseline, 3),
-            "method": method,
-            "games_seen": len(history),
-            "training_samples": len(rows),
-            "temporal_train_samples": len(temporal_train),
-            "temporal_test_samples": len(temporal_test),
-            "target_season": target_season,
-            "target_week": target_week,
-        }
-    _cached_projections = projections
-    return projections
+        return _cached_projections
+    with _projection_lock:
+        if _cached_projections is not None:
+            _set_projection_status(
+                ready=True,
+                phase="ready",
+                message="Projections ready.",
+                players=len(_cached_projections),
+                error=None,
+            )
+            return _cached_projections
+        try:
+            _set_projection_status(
+                ready=False,
+                phase="loading_docs",
+                message="Loading weekly player cards from the local corpus…",
+                players=0,
+                error=None,
+            )
+            docs = _load_weekly_docs()
+            if not docs:
+                raise ValueError("The corpus has no usable weekly player statistics.")
+
+            target_season = max(doc["season"] for doc in docs)
+            target_week = max(doc["week"] for doc in docs if doc["season"] == target_season) + 1
+            _set_projection_status(
+                phase="features",
+                message="Building defense matchup features and schedule opponents…",
+            )
+            defense_events = build_defense_events(docs)
+            opponents = schedule_opponents(target_season, target_week)
+            rows = _training_rows(docs)
+            temporal_train, temporal_test = chronological_split(rows)
+            model = vectorizer = None
+            if len(temporal_train) >= MIN_TRAINING_SAMPLES:
+                _set_projection_status(
+                    phase="training",
+                    message=f"Fitting the gradient booster on {len(temporal_train):,} player-weeks…",
+                )
+                vectorizer, model = _fit_predictor(rows)
+
+            _set_projection_status(
+                phase="scoring",
+                message="Scoring every skill player for the upcoming week…",
+            )
+            by_player: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for doc in docs:
+                by_player[str(doc["player_id"])].append(doc)
+            projections: dict[str, dict[str, Any]] = {}
+            player_items = list(by_player.items())
+            for index, (player_id, history) in enumerate(player_items, start=1):
+                history.sort(key=lambda doc: (doc["season"], doc["week"]))
+                latest = history[-1]
+                team = str(latest.get("team") or "").upper()
+                opponent = opponents.get(team, "")
+                feature = _features(
+                    history,
+                    target_season,
+                    target_week,
+                    opponent=opponent,
+                    defense_events=defense_events,
+                )
+                baseline = _rolling_average(history)
+                projected = baseline
+                method = "rolling_average"
+                if model is not None and vectorizer is not None:
+                    estimate = float(model.predict(vectorizer.transform([feature]))[0])
+                    if math.isfinite(estimate):
+                        projected = max(0.0, estimate)
+                        method = "gradient_boosting"
+                projections[player_id] = {
+                    "player_id": player_id,
+                    "player_name": latest.get("player_name") or "",
+                    "position": latest.get("position") or "",
+                    "team": latest.get("team") or "",
+                    "opponent_team": opponent,
+                    "opp_pos_ppr_allowed_5": round(float(feature["opp_pos_ppr_allowed_5"]), 3),
+                    "projected_ppr": round(projected, 3),
+                    "rolling_average_ppr": round(baseline, 3),
+                    "method": method,
+                    "games_seen": len(history),
+                    "training_samples": len(rows),
+                    "temporal_train_samples": len(temporal_train),
+                    "temporal_test_samples": len(temporal_test),
+                    "target_season": target_season,
+                    "target_week": target_week,
+                }
+                if index == 1 or index % 150 == 0 or index == len(player_items):
+                    _set_projection_status(
+                        phase="scoring",
+                        message=f"Scoring players… {index:,}/{len(player_items):,}",
+                        players=index,
+                    )
+            _cached_projections = projections
+            _set_projection_status(
+                ready=True,
+                phase="ready",
+                message="Projections ready.",
+                players=len(projections),
+                error=None,
+            )
+            return projections
+        except Exception as exc:
+            _set_projection_status(
+                ready=False,
+                phase="error",
+                message="Projection warm-up failed.",
+                error=str(exc),
+            )
+            raise
 
 
 def clear_projection_cache() -> None:
@@ -347,3 +436,10 @@ def clear_projection_cache() -> None:
     _cached_docs = None
     _cached_projections = None
     _cached_schedule = {}
+    _set_projection_status(
+        ready=False,
+        phase="idle",
+        message="Projections not loaded yet.",
+        players=0,
+        error=None,
+    )

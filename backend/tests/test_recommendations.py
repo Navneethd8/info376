@@ -62,6 +62,90 @@ class RecommendationTests(unittest.TestCase):
         self.assertEqual(result["projected_improvement"], 10)
         self.assertEqual(result["moves"][0]["start"]["player_id"], "qb-high")
         self.assertEqual(result["moves"][0]["sit"]["player_id"], "qb-low")
+        self.assertFalse(result["filled_from_pool"])
+
+    def test_start_sit_fills_empty_roster_from_projection_pool(self) -> None:
+        projections = {
+            "qb": projection("qb", "QB", 22),
+            "rb1": projection("rb1", "RB", 20),
+            "rb2": projection("rb2", "RB", 19),
+            "rb3": projection("rb3", "RB", 12),
+            "wr1": projection("wr1", "WR", 18),
+            "wr2": projection("wr2", "WR", 17),
+            "wr3": projection("wr3", "WR", 16),
+            "wr4": projection("wr4", "WR", 11),
+            "te1": projection("te1", "TE", 14),
+            "te2": projection("te2", "TE", 9),
+        }
+        with patch("app.recommendations.get_projections", return_value=projections):
+            result = start_sit([])
+
+        self.assertTrue(result["filled_from_pool"])
+        by_slot = {
+            slot["slot"]: slot["player"]["player_id"]
+            for slot in result["recommended_lineup"]["slots"]
+            if slot["player"]
+        }
+        self.assertEqual(
+            by_slot,
+            {
+                "WR1": "wr1",
+                "WR2": "wr2",
+                "WR3": "wr3",
+                "RB1": "rb1",
+                "TE": "te1",
+                "RB2": "rb2",
+                "FLEX": "rb3",
+                "QB": "qb",
+            },
+        )
+        self.assertEqual(
+            [player["player_id"] for player in result["recommended_bench"]],
+            ["wr4", "te2"],
+        )
+
+    def test_start_sit_fills_defense_and_special_teams_from_pool(self) -> None:
+        projections = {
+            "qb": projection("qb", "QB", 20),
+            "rb1": projection("rb1", "RB", 18),
+            "rb2": projection("rb2", "RB", 17),
+            "rb3": projection("rb3", "RB", 12.5),
+            "wr1": projection("wr1", "WR", 16),
+            "wr2": projection("wr2", "WR", 15),
+            "wr3": projection("wr3", "WR", 14),
+            "te1": projection("te1", "TE", 13),
+            "de1": projection("de1", "DE", 12),
+            "de2": projection("de2", "DE", 11),
+            "dt1": projection("dt1", "DT", 10),
+            "lb1": projection("lb1", "LB", 9),
+            "lb2": projection("lb2", "LB", 8),
+            "cb1": projection("cb1", "CB", 7),
+            "cb2": projection("cb2", "CB", 6),
+            "s1": projection("s1", "S", 5),
+            "dst": projection("dst", "DST", 4),
+            "k1": projection("k1", "K", 3),
+            "p1": projection("p1", "P", 2),
+        }
+        with patch("app.recommendations.get_projections", return_value=projections):
+            result = start_sit([])
+
+        by_slot = {
+            slot["slot"]: slot["player"]["player_id"]
+            for slot in result["recommended_lineup"]["slots"]
+            if slot["player"]
+        }
+        self.assertEqual(by_slot["DE1"], "de1")
+        self.assertEqual(by_slot["DT"], "dt1")
+        self.assertEqual(by_slot["DE2"], "de2")
+        self.assertEqual(by_slot["LB1"], "lb1")
+        self.assertEqual(by_slot["LB2"], "lb2")
+        self.assertEqual(by_slot["CB1"], "cb1")
+        self.assertEqual(by_slot["S1"], "s1")
+        self.assertEqual(by_slot["CB2"], "cb2")
+        self.assertEqual(by_slot["DST"], "dst")
+        self.assertEqual(by_slot["K"], "k1")
+        self.assertEqual(by_slot["P"], "p1")
+        self.assertEqual(len(by_slot), 19)
 
     def test_waivers_only_considers_explicitly_available_candidates(self) -> None:
         projections = {

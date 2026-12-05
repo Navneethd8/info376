@@ -16,8 +16,9 @@ type LandingProps = {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/* Stays in the upper-right apex so it doesn't cut through low hero copy or the tools band. */
 const RACING_PATH =
-  "M -40 420 C 120 410, 180 390, 260 300 S 420 80, 620 40 S 920 -20, 1180 60";
+  "M 180 210 C 320 40, 420 -10, 560 55 S 780 210, 980 160 S 1120 90, 1220 70";
 
 function RacingLine({ reduce }: { reduce: boolean | null }) {
   const stripes = [

@@ -23,7 +23,27 @@ DEFAULT_SEASON = int(os.getenv("SEASON", "2025"))
 DEFAULT_HISTORY = int(os.getenv("HISTORY_SEASONS", "2"))
 OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "baidu/ernie-5.5-flash-preview:free")
 
+# Offense skill positions (reports, opponent-defense features, classic PPR).
 SKILL_POSITIONS = ("QB", "RB", "WR", "TE")
+SPECIAL_POSITIONS = ("K", "P")
+IDP_POSITIONS = (
+    "DE",
+    "DT",
+    "NT",
+    "DL",
+    "LB",
+    "ILB",
+    "OLB",
+    "MLB",
+    "CB",
+    "DB",
+    "S",
+    "SS",
+    "FS",
+    "SAF",
+)
+# Player-stat positions ingested into the corpus (DST is synthesized from team stats).
+CORPUS_POSITIONS = SKILL_POSITIONS + SPECIAL_POSITIONS + IDP_POSITIONS
 # Tuned on the 43-query retrieval eval: 0.9/0.1 beats BM25-only and the old 0.4/0.6 mix.
 BM25_WEIGHT = 0.9
 VECTOR_WEIGHT = 0.1

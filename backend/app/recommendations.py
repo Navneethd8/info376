@@ -1,19 +1,33 @@
 from typing import Any
 
+from app.config import CORPUS_POSITIONS, SKILL_POSITIONS
 from app.projections import get_projections
 
+# Mirrors frontend FIELD_SLOTS so empty-field fill covers offense, ST, and defense.
 LINEUP_SLOTS = (
-    ("QB", ("QB",)),
-    ("RB1", ("RB",)),
-    ("RB2", ("RB",)),
+    ("DE1", ("DE", "DL", "EDGE")),
+    ("DT", ("DT", "DL", "NT")),
+    ("DE2", ("DE", "DL", "EDGE")),
+    ("LB1", ("LB", "ILB", "OLB", "MLB")),
+    ("LB2", ("LB", "ILB", "OLB", "MLB")),
+    ("CB1", ("CB", "DB")),
+    ("S1", ("S", "SS", "FS", "DB")),
+    ("CB2", ("CB", "DB")),
+    ("DST", ("DST", "DEF")),
+    ("K", ("K",)),
+    ("P", ("P",)),
     ("WR1", ("WR",)),
     ("WR2", ("WR",)),
     ("WR3", ("WR",)),
+    ("RB1", ("RB",)),
     ("TE", ("TE",)),
+    ("RB2", ("RB",)),
     ("FLEX", ("RB", "WR", "TE")),
+    ("QB", ("QB",)),
 )
-MAX_ROSTER_SIZE = 20
+MAX_ROSTER_SIZE = 32
 REQUIRED_POSITION_SLOTS = {"QB": 1, "RB": 2, "WR": 3, "TE": 1}
+POOL_POSITIONS = set(CORPUS_POSITIONS) | {"DST", "S"}
 
 
 def _load_roster(roster: list[dict], projections: dict[str, dict]) -> tuple[list[dict], list[str]]:
@@ -41,36 +55,38 @@ def _load_roster(roster: list[dict], projections: dict[str, dict]) -> tuple[list
 
 def _best_lineup(players: list[dict]) -> dict[str, Any]:
     assigned: dict[str, dict | None] = {slot_id: None for slot_id, _ in LINEUP_SLOTS}
-    grouped = {
-        position: sorted(
-            (player for player in players if player.get("position") == position),
-            key=lambda player: (-float(player.get("projected_ppr") or 0.0), player["player_id"]),
-        )
-        for position in ("QB", "RB", "WR", "TE")
-    }
-    primary_slots = {
-        "QB": ("QB",),
-        "RB": ("RB1", "RB2"),
-        "WR": ("WR1", "WR2", "WR3"),
-        "TE": ("TE",),
-    }
-    selected_ids = set()
-    for position, slot_ids in primary_slots.items():
-        candidates = grouped[position]
-        for slot_id, player in zip(slot_ids, candidates):
-            assigned[slot_id] = player
-            selected_ids.add(player["player_id"])
-    flex_candidates = [
-        player
-        for position in ("RB", "WR", "TE")
-        for player in grouped[position]
-        if player["player_id"] not in selected_ids
-    ]
-    if flex_candidates:
-        assigned["FLEX"] = max(
-            flex_candidates,
+    selected_ids: set[str] = set()
+
+    def pick(accepts: tuple[str, ...]) -> dict | None:
+        candidates = [
+            player
+            for player in players
+            if player["player_id"] not in selected_ids and player.get("position") in accepts
+        ]
+        if not candidates:
+            return None
+        return max(
+            candidates,
             key=lambda player: (float(player.get("projected_ppr") or 0.0), player["player_id"]),
         )
+
+    for slot_id, accepts in LINEUP_SLOTS:
+        if slot_id == "FLEX":
+            continue
+        player = pick(accepts)
+        if player is None:
+            continue
+        assigned[slot_id] = player
+        selected_ids.add(player["player_id"])
+
+    for slot_id, accepts in LINEUP_SLOTS:
+        if slot_id != "FLEX":
+            continue
+        player = pick(accepts)
+        if player is not None:
+            assigned[slot_id] = player
+            selected_ids.add(player["player_id"])
+
     starters = [player for player in assigned.values() if player is not None]
     score = sum(float(player.get("projected_ppr") or 0.0) for player in starters)
     slots = [{"slot": slot_id, "player": assigned[slot_id]} for slot_id, _ in LINEUP_SLOTS]
@@ -102,10 +118,35 @@ def _lineup_summary(lineup: dict) -> dict:
     }
 
 
+def _pool_players(projections: dict[str, dict]) -> list[dict]:
+    return [
+        {**projection, "slot": "BN"}
+        for projection in projections.values()
+        if projection.get("position") in POOL_POSITIONS
+    ]
+
+
+def _recommended_bench(players: list[dict], recommended: dict, limit: int = 8) -> list[dict]:
+    starter_ids = {player["player_id"] for player in recommended["starters"]}
+    leftovers = sorted(
+        (player for player in players if player["player_id"] not in starter_ids),
+        key=lambda player: (-float(player.get("projected_ppr") or 0.0), player["player_id"]),
+    )
+    skill = [player for player in leftovers if player.get("position") in SKILL_POSITIONS]
+    other = [player for player in leftovers if player.get("position") not in SKILL_POSITIONS]
+    return [_player_summary(player) for player in (skill + other)[:limit]]
+
+
 def start_sit(roster: list[dict]) -> dict:
     projections = get_projections()
-    players, warnings = _load_roster(roster, projections)
-    current_players = [player for player in players if player["player_id"] in _starting_ids(players)]
+    filled_from_pool = not any(str(item.get("player_id") or "").strip() for item in roster)
+    if filled_from_pool:
+        players = _pool_players(projections)
+        warnings = ["Empty roster — filled starters from top projected players."]
+        current_players: list[dict] = []
+    else:
+        players, warnings = _load_roster(roster, projections)
+        current_players = [player for player in players if player["player_id"] in _starting_ids(players)]
     current = _best_lineup(current_players)
     recommended = _best_lineup(players)
 
@@ -125,14 +166,18 @@ def start_sit(roster: list[dict]) -> dict:
         for start, sit in zip(new_starters, benched)
     ]
     moves.extend({"start": _player_summary(player), "sit": None} for player in new_starters[len(benched) :])
-    return {
+    payload = {
         "target_week": max((item["target_week"] for item in projections.values()), default=None),
         "current_lineup": _lineup_summary(current),
         "recommended_lineup": _lineup_summary(recommended),
         "projected_improvement": round(recommended["projected_ppr"] - current["projected_ppr"], 3),
         "moves": moves,
         "warnings": warnings,
+        "filled_from_pool": filled_from_pool,
     }
+    if filled_from_pool:
+        payload["recommended_bench"] = _recommended_bench(players, recommended)
+    return payload
 
 
 def _position_need(position: str, lineup: dict) -> int:
