@@ -384,6 +384,7 @@ def _weekly_docs(rows: list[dict], injuries: dict[tuple[str, int], str], season:
             )
         )
         docs[-1]["stats"] = row["_stats"]
+        docs[-1]["opponent_team"] = opponent.upper() if opponent else ""
     return docs
 
 
@@ -657,6 +658,10 @@ def build_corpus(season: int, history: int = 0) -> list[dict]:
         season_docs += year_seasons
     directory = _player_directory([doc for doc in season_docs if doc["season"] == season])
     news = _news_docs(directory, season)
+    from app.reports import write_reports
+
+    written = write_reports(weekly, season)
+    print(f"Wrote {len(written)} scouting reports to {REPORTS_DIR}")
     reports = _report_docs(directory, season)
     docs = weekly + season_docs + news + reports
     print(

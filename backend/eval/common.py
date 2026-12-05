@@ -111,6 +111,7 @@ def walk_forward(season: int, refresh: bool = False) -> dict:
     if not weeks:
         raise SystemExit(f"No weekly cards for {season}. Run python -m app.ingest first.")
     all_rows = proj._training_rows(docs)
+    defense_events = proj.build_defense_events(docs)
 
     result_weeks: dict[int, dict] = {}
     flat_rows: list[dict] = []
@@ -119,6 +120,12 @@ def walk_forward(season: int, refresh: bool = False) -> dict:
         history_docs = [doc for doc in docs if (doc["season"], doc["week"]) < cutoff]
         train = [row for row in all_rows if row["time"] < cutoff]
         vectorizer, model = proj._fit_predictor(train)
+        opponents = proj.schedule_opponents(season, week)
+        played_opponents = {
+            str(doc["player_id"]): proj._doc_opponent(doc)
+            for doc in docs
+            if doc["season"] == season and doc["week"] == week
+        }
 
         by_player: dict[str, list[dict]] = defaultdict(list)
         for doc in history_docs:
@@ -130,10 +137,20 @@ def walk_forward(season: int, refresh: bool = False) -> dict:
         }
 
         player_ids = list(by_player)
-        features = [
-            proj._features(sorted(by_player[pid], key=lambda d: (d["season"], d["week"])), season, week)
-            for pid in player_ids
-        ]
+        features = []
+        for pid in player_ids:
+            history = sorted(by_player[pid], key=lambda d: (d["season"], d["week"]))
+            team = str(history[-1].get("team") or "").upper()
+            opponent = played_opponents.get(pid) or opponents.get(team, "")
+            features.append(
+                proj._features(
+                    history,
+                    season,
+                    week,
+                    opponent=opponent,
+                    defense_events=defense_events,
+                )
+            )
         gbm = model.predict(vectorizer.transform(features)) if features else []
 
         methods: dict[str, dict[str, dict]] = {name: {} for name in ("gbm", "rolling3", "last_week", "season_avg")}

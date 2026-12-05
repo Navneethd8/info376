@@ -4,11 +4,11 @@
   "queries": 43,
   "overall": {
     "BM25 only": {
-      "P@5": 0.4605,
-      "P@10": 0.4372,
-      "MRR@10": 0.5351,
-      "nDCG@10": 0.4968,
-      "Recall@10": 0.3107
+      "P@5": 0.4512,
+      "P@10": 0.4349,
+      "MRR@10": 0.5084,
+      "nDCG@10": 0.4866,
+      "Recall@10": 0.3099
     },
     "Semantic only": {
       "P@5": 0.3256,
@@ -18,28 +18,28 @@
       "Recall@10": 0.2174
     },
     "Hybrid, no expansion": {
-      "P@5": 0.3767,
-      "P@10": 0.3814,
-      "MRR@10": 0.4888,
-      "nDCG@10": 0.4208,
-      "Recall@10": 0.2556
+      "P@5": 0.4372,
+      "P@10": 0.4233,
+      "MRR@10": 0.4931,
+      "nDCG@10": 0.4854,
+      "Recall@10": 0.3064
     },
     "Hybrid (ANA)": {
-      "P@5": 0.386,
-      "P@10": 0.3907,
-      "MRR@10": 0.5116,
-      "nDCG@10": 0.4325,
-      "Recall@10": 0.2607
+      "P@5": 0.4605,
+      "P@10": 0.4488,
+      "MRR@10": 0.5297,
+      "nDCG@10": 0.5081,
+      "Recall@10": 0.3079
     }
   },
   "by_kind": {
     "named": {
       "BM25 only": {
         "P@5": 0.7067,
-        "P@10": 0.6933,
-        "MRR@10": 0.7778,
-        "nDCG@10": 0.8166,
-        "Recall@10": 0.6251
+        "P@10": 0.6867,
+        "MRR@10": 0.7356,
+        "nDCG@10": 0.7952,
+        "Recall@10": 0.6232
       },
       "Semantic only": {
         "P@5": 0.68,
@@ -51,25 +51,25 @@
       "Hybrid, no expansion": {
         "P@5": 0.6933,
         "P@10": 0.6867,
-        "MRR@10": 0.7611,
-        "nDCG@10": 0.7858,
-        "Recall@10": 0.5584
+        "MRR@10": 0.7778,
+        "nDCG@10": 0.8265,
+        "Recall@10": 0.6232
       },
       "Hybrid (ANA)": {
         "P@5": 0.6933,
         "P@10": 0.6867,
-        "MRR@10": 0.7611,
-        "nDCG@10": 0.7858,
-        "Recall@10": 0.5584
+        "MRR@10": 0.7778,
+        "nDCG@10": 0.8265,
+        "Recall@10": 0.6232
       }
     },
     "attribute": {
       "BM25 only": {
-        "P@5": 0.3636,
-        "P@10": 0.3364,
-        "MRR@10": 0.4561,
-        "nDCG@10": 0.3575,
-        "Recall@10": 0.1169
+        "P@5": 0.3455,
+        "P@10": 0.3318,
+        "MRR@10": 0.422,
+        "nDCG@10": 0.3469,
+        "Recall@10": 0.1162
       },
       "Semantic only": {
         "P@5": 0.1364,
@@ -79,27 +79,27 @@
         "Recall@10": 0.008
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2,
-        "P@10": 0.2318,
-        "MRR@10": 0.325,
-        "nDCG@10": 0.2226,
-        "Recall@10": 0.0632
+        "P@5": 0.3273,
+        "P@10": 0.3182,
+        "MRR@10": 0.3682,
+        "nDCG@10": 0.3298,
+        "Recall@10": 0.1156
       },
       "Hybrid (ANA)": {
-        "P@5": 0.2182,
-        "P@10": 0.25,
-        "MRR@10": 0.3697,
-        "nDCG@10": 0.2454,
-        "Recall@10": 0.0731
+        "P@5": 0.3727,
+        "P@10": 0.3682,
+        "MRR@10": 0.4398,
+        "nDCG@10": 0.3742,
+        "Recall@10": 0.1185
       }
     },
     "filtered": {
       "BM25 only": {
         "P@5": 0.2,
-        "P@10": 0.1667,
-        "MRR@10": 0.2185,
-        "nDCG@10": 0.208,
-        "Recall@10": 0.235
+        "P@10": 0.1833,
+        "MRR@10": 0.2574,
+        "nDCG@10": 0.2274,
+        "Recall@10": 0.2364
       },
       "Semantic only": {
         "P@5": 0.1333,
@@ -109,18 +109,18 @@
         "Recall@10": 0.1327
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2333,
-        "P@10": 0.1667,
-        "MRR@10": 0.4083,
-        "nDCG@10": 0.2351,
-        "Recall@10": 0.2041
+        "P@5": 0.2,
+        "P@10": 0.15,
+        "MRR@10": 0.2389,
+        "nDCG@10": 0.2031,
+        "Recall@10": 0.2142
       },
       "Hybrid (ANA)": {
-        "P@5": 0.2333,
-        "P@10": 0.1667,
-        "MRR@10": 0.4083,
-        "nDCG@10": 0.2351,
-        "Recall@10": 0.2041
+        "P@5": 0.2,
+        "P@10": 0.15,
+        "MRR@10": 0.2389,
+        "nDCG@10": 0.2031,
+        "Recall@10": 0.2142
       }
     }
   },
@@ -142,43 +142,43 @@
     },
     {
       "bm25_weight": 0.3,
-      "nDCG@10": 0.3874841532304397,
-      "MRR@10": 0.4748892580287929
+      "nDCG@10": 0.38446380412222253,
+      "MRR@10": 0.4725636766334441
     },
     {
       "bm25_weight": 0.4,
-      "nDCG@10": 0.4324781301991509,
-      "MRR@10": 0.5116279069767442
+      "nDCG@10": 0.42693767719757075,
+      "MRR@10": 0.5040697674418605
     },
     {
       "bm25_weight": 0.5,
-      "nDCG@10": 0.4666497445718762,
-      "MRR@10": 0.5602990033222591
+      "nDCG@10": 0.4576932181431386,
+      "MRR@10": 0.5489294942783315
     },
     {
       "bm25_weight": 0.6,
-      "nDCG@10": 0.5010512250755763,
-      "MRR@10": 0.560077519379845
+      "nDCG@10": 0.48600586029036974,
+      "MRR@10": 0.5296511627906977
     },
     {
       "bm25_weight": 0.7,
-      "nDCG@10": 0.5053151361635891,
-      "MRR@10": 0.5536821705426357
+      "nDCG@10": 0.49588655008685617,
+      "MRR@10": 0.5305186415651532
     },
     {
       "bm25_weight": 0.8,
-      "nDCG@10": 0.5115533269460436,
-      "MRR@10": 0.5537467700258397
+      "nDCG@10": 0.4996830861927663,
+      "MRR@10": 0.5213824289405685
     },
     {
       "bm25_weight": 0.9,
-      "nDCG@10": 0.51703317228516,
-      "MRR@10": 0.5596899224806201
+      "nDCG@10": 0.5081220379597409,
+      "MRR@10": 0.5296511627906977
     },
     {
       "bm25_weight": 1.0,
-      "nDCG@10": 0.4967660385508967,
-      "MRR@10": 0.5351421188630492
+      "nDCG@10": 0.4866351922699,
+      "MRR@10": 0.5083979328165374
     }
   ],
   "per_query": [
@@ -218,14 +218,14 @@
       "top_results": [
         "+ Josh Allen (weekly, wk 15)",
         "+ Josh Allen (weekly, wk 5)",
-        "+ Josh Allen (weekly, wk 8)",
+        "+ Josh Allen (weekly, wk 3)",
         "+ Josh Allen (weekly, wk 1)",
-        "+ Josh Allen (weekly, wk 4)",
         "+ Josh Allen (weekly, wk 11)",
         "+ Josh Allen (weekly, wk 6)",
-        "+ Josh Allen (weekly, wk 3)",
-        "+ Josh Allen (weekly, wk 17)",
-        "+ Josh Allen (weekly, wk 2)"
+        "+ Josh Allen (weekly, wk 2)",
+        "+ Josh Allen (weekly, wk 10)",
+        "+ Josh Allen (weekly, wk 12)",
+        "+ Josh Allen (weekly, wk 16)"
       ]
     },
     {
@@ -248,29 +248,29 @@
         "Recall@10": 0.0
       },
       "Hybrid, no expansion": {
-        "P@5": 0.0,
-        "P@10": 0.0,
-        "MRR@10": 0.0,
-        "nDCG@10": 0.0,
-        "Recall@10": 0.0
+        "P@5": 0.2,
+        "P@10": 0.1,
+        "MRR@10": 0.5,
+        "nDCG@10": 0.6309297535714575,
+        "Recall@10": 1.0
       },
       "Hybrid (ANA)": {
-        "P@5": 0.0,
-        "P@10": 0.0,
-        "MRR@10": 0.0,
-        "nDCG@10": 0.0,
-        "Recall@10": 0.0
+        "P@5": 0.2,
+        "P@10": 0.1,
+        "MRR@10": 0.5,
+        "nDCG@10": 0.6309297535714575,
+        "Recall@10": 1.0
       },
       "top_results": [
+        "- Christian McCaffrey (weekly, wk 5)",
+        "+ Christian McCaffrey (season, wk -1)",
+        "- Christian McCaffrey (weekly, wk 11)",
+        "- Christian McCaffrey (weekly, wk 3)",
         "- Christian McCaffrey (weekly, wk 15)",
         "- Christian McCaffrey (weekly, wk 2)",
-        "- Christian McCaffrey (weekly, wk 1)",
         "- Christian McCaffrey (weekly, wk 16)",
         "- Christian McCaffrey (weekly, wk 4)",
-        "- Christian McCaffrey (weekly, wk 11)",
         "- Christian McCaffrey (weekly, wk 12)",
-        "- Christian McCaffrey (weekly, wk 3)",
-        "- Christian McCaffrey (weekly, wk 5)",
         "- Christian McCaffrey (weekly, wk 10)"
       ]
     },
@@ -308,16 +308,16 @@
         "Recall@10": 0.5882352941176471
       },
       "top_results": [
-        "+ Puka Nacua (weekly, wk 4)",
-        "+ Puka Nacua (weekly, wk 9)",
-        "+ Puka Nacua (weekly, wk 10)",
-        "+ Puka Nacua (weekly, wk 15)",
-        "+ Puka Nacua (weekly, wk 2)",
-        "+ Puka Nacua (weekly, wk 6)",
-        "+ Puka Nacua (weekly, wk 11)",
         "+ Puka Nacua (weekly, wk 13)",
+        "+ Puka Nacua (weekly, wk 16)",
+        "+ Puka Nacua (weekly, wk 17)",
+        "+ Puka Nacua (weekly, wk 14)",
+        "+ Puka Nacua (weekly, wk 5)",
+        "+ Puka Nacua (weekly, wk 12)",
+        "+ Puka Nacua (weekly, wk 4)",
         "+ Puka Nacua (weekly, wk 18)",
-        "+ Puka Nacua (weekly, wk 16)"
+        "+ Puka Nacua (weekly, wk 15)",
+        "+ Puka Nacua (weekly, wk 2)"
       ]
     },
     {
@@ -354,16 +354,16 @@
         "Recall@10": 0.5555555555555556
       },
       "top_results": [
+        "+ Trey McBride (weekly, wk 2)",
+        "+ Trey McBride (weekly, wk 1)",
         "+ Trey McBride (weekly, wk 6)",
         "+ Trey McBride (weekly, wk 5)",
         "+ Trey McBride (weekly, wk 3)",
         "+ Trey McBride (weekly, wk 18)",
-        "+ Trey McBride (weekly, wk 2)",
         "+ Trey McBride (weekly, wk 14)",
         "+ Trey McBride (weekly, wk 11)",
-        "+ Trey McBride (weekly, wk 1)",
         "+ Trey McBride (weekly, wk 17)",
-        "+ Trey McBride (weekly, wk 7)"
+        "+ Trey McBride (weekly, wk 9)"
       ]
     },
     {
@@ -401,15 +401,15 @@
       },
       "top_results": [
         "+ Jahmyr Gibbs (weekly, wk 10)",
+        "+ Jahmyr Gibbs (weekly, wk 1)",
         "+ Jahmyr Gibbs (weekly, wk 17)",
+        "+ Jahmyr Gibbs (weekly, wk 16)",
         "+ Jahmyr Gibbs (weekly, wk 3)",
         "+ Jahmyr Gibbs (weekly, wk 9)",
+        "+ Jahmyr Gibbs (weekly, wk 14)",
         "+ Jahmyr Gibbs (weekly, wk 13)",
         "+ Jahmyr Gibbs (weekly, wk 18)",
-        "+ Jahmyr Gibbs (weekly, wk 1)",
-        "+ Jahmyr Gibbs (weekly, wk 15)",
-        "+ Jahmyr Gibbs (weekly, wk 16)",
-        "+ Jahmyr Gibbs (weekly, wk 6)"
+        "+ Jahmyr Gibbs (weekly, wk 15)"
       ]
     },
     {
@@ -420,8 +420,8 @@
       "BM25 only": {
         "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.5,
-        "nDCG@10": 0.6309297535714575,
+        "MRR@10": 0.3333333333333333,
+        "nDCG@10": 0.5,
         "Recall@10": 1.0
       },
       "Semantic only": {
@@ -434,26 +434,26 @@
       "Hybrid, no expansion": {
         "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.25,
-        "nDCG@10": 0.43067655807339306,
+        "MRR@10": 0.5,
+        "nDCG@10": 0.6309297535714575,
         "Recall@10": 1.0
       },
       "Hybrid (ANA)": {
         "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.25,
-        "nDCG@10": 0.43067655807339306,
+        "MRR@10": 0.5,
+        "nDCG@10": 0.6309297535714575,
         "Recall@10": 1.0
       },
       "top_results": [
-        "- Drake Maye (weekly, wk 7)",
-        "- Drake Maye (weekly, wk 6)",
         "- Drake Maye (weekly, wk 16)",
         "+ Drake Maye (weekly, wk 10)",
-        "- Drake Maye (weekly, wk 4)",
-        "- Drake Maye (weekly, wk 12)",
-        "- Drake Maye (weekly, wk 9)",
         "- Drake Maye (weekly, wk 2)",
+        "- Drake Maye (weekly, wk 12)",
+        "- Drake Maye (weekly, wk 7)",
+        "- Drake Maye (weekly, wk 6)",
+        "- Drake Maye (weekly, wk 4)",
+        "- Drake Maye (weekly, wk 9)",
         "- Drake Maye (weekly, wk 13)",
         "- Drake Maye (weekly, wk 15)"
       ]
@@ -493,15 +493,15 @@
       },
       "top_results": [
         "+ Jaxon Smith-Njigba (weekly, wk 3)",
-        "+ Jaxon Smith-Njigba (weekly, wk 15)",
+        "+ Jaxon Smith-Njigba (weekly, wk 10)",
         "+ Jaxon Smith-Njigba (weekly, wk 6)",
-        "+ Jaxon Smith-Njigba (weekly, wk 9)",
         "+ Jaxon Smith-Njigba (weekly, wk 17)",
-        "+ Jaxon Smith-Njigba (weekly, wk 13)",
-        "+ Jaxon Smith-Njigba (weekly, wk 18)",
         "+ Jaxon Smith-Njigba (weekly, wk 1)",
-        "+ Jaxon Smith-Njigba (weekly, wk 12)",
-        "+ Jaxon Smith-Njigba (weekly, wk 10)"
+        "+ Jaxon Smith-Njigba (weekly, wk 16)",
+        "+ Jaxon Smith-Njigba (weekly, wk 5)",
+        "+ Jaxon Smith-Njigba (weekly, wk 15)",
+        "+ Jaxon Smith-Njigba (weekly, wk 7)",
+        "+ Jaxon Smith-Njigba (weekly, wk 13)"
       ]
     },
     {
@@ -541,10 +541,10 @@
         "+ Bijan Robinson (weekly, wk 6)",
         "- Bijan Robinson (weekly, wk 3)",
         "- Bijan Robinson (weekly, wk 16)",
-        "- Bijan Robinson (weekly, wk 4)",
         "- Bijan Robinson (weekly, wk 7)",
         "- Bijan Robinson (weekly, wk 13)",
         "- Bijan Robinson (weekly, wk 9)",
+        "- Bijan Robinson (weekly, wk 1)",
         "- Bijan Robinson (weekly, wk 12)",
         "- Bijan Robinson (weekly, wk 18)",
         "- Bijan Robinson (weekly, wk 10)"
@@ -584,16 +584,16 @@
         "Recall@10": 0.5882352941176471
       },
       "top_results": [
-        "+ Ja'Marr Chase (weekly, wk 6)",
-        "+ Ja'Marr Chase (weekly, wk 3)",
-        "+ Ja'Marr Chase (weekly, wk 17)",
-        "+ Ja'Marr Chase (weekly, wk 14)",
         "+ Ja'Marr Chase (weekly, wk 5)",
-        "+ Ja'Marr Chase (weekly, wk 15)",
+        "+ Ja'Marr Chase (weekly, wk 17)",
         "+ Ja'Marr Chase (weekly, wk 13)",
+        "+ Ja'Marr Chase (weekly, wk 11)",
+        "+ Ja'Marr Chase (weekly, wk 15)",
         "+ Ja'Marr Chase (weekly, wk 4)",
         "+ Ja'Marr Chase (weekly, wk 16)",
-        "+ Ja'Marr Chase (weekly, wk 9)"
+        "+ Ja'Marr Chase (weekly, wk 9)",
+        "+ Ja'Marr Chase (weekly, wk 8)",
+        "+ Ja'Marr Chase (weekly, wk 3)"
       ]
     },
     {
@@ -630,16 +630,16 @@
         "Recall@10": 0.0
       },
       "top_results": [
-        "- Kyle Pitts (weekly, wk 4)",
         "- Kyle Pitts (weekly, wk 14)",
-        "- Kyle Pitts (weekly, wk 9)",
-        "- Kyle Pitts (weekly, wk 3)",
-        "- Kyle Pitts (weekly, wk 18)",
-        "- Kyle Pitts (weekly, wk 17)",
         "- Kyle Pitts (weekly, wk 12)",
-        "- Kyle Pitts (weekly, wk 2)",
         "- Kyle Pitts (weekly, wk 10)",
-        "- Kyle Pitts (weekly, wk 11)"
+        "- Kyle Pitts (weekly, wk 1)",
+        "- Kyle Pitts (weekly, wk 2)",
+        "- Kyle Pitts (weekly, wk 11)",
+        "- Kyle Pitts (weekly, wk 8)",
+        "- Kyle Pitts (weekly, wk 7)",
+        "- Kyle Pitts (weekly, wk 6)",
+        "- Kyle Pitts (weekly, wk 13)"
       ]
     },
     {
@@ -677,8 +677,8 @@
       },
       "top_results": [
         "+ Jonathan Taylor (weekly, wk 14)",
-        "+ Jonathan Taylor (weekly, wk 8)",
         "+ Jonathan Taylor (weekly, wk 3)",
+        "+ Jonathan Taylor (weekly, wk 8)",
         "+ Jonathan Taylor (weekly, wk 6)",
         "+ Jonathan Taylor (weekly, wk 16)",
         "+ Jonathan Taylor (weekly, wk 15)",
@@ -723,15 +723,15 @@
       },
       "top_results": [
         "+ Matthew Stafford (weekly, wk 14)",
+        "+ Matthew Stafford (weekly, wk 11)",
+        "+ Matthew Stafford (weekly, wk 17)",
+        "+ Matthew Stafford (weekly, wk 12)",
         "+ Matthew Stafford (weekly, wk 13)",
         "+ Matthew Stafford (weekly, wk 6)",
-        "+ Matthew Stafford (weekly, wk 11)",
         "+ Matthew Stafford (weekly, wk 10)",
         "+ Matthew Stafford (weekly, wk 18)",
         "+ Matthew Stafford (weekly, wk 4)",
-        "+ Matthew Stafford (weekly, wk 5)",
-        "+ Matthew Stafford (weekly, wk 9)",
-        "+ Matthew Stafford (weekly, wk 17)"
+        "+ Matthew Stafford (weekly, wk 5)"
       ]
     },
     {
@@ -740,10 +740,10 @@
       "query": "Amon-Ra St. Brown week 3",
       "relevant_in_index": 1,
       "BM25 only": {
-        "P@5": 0.0,
+        "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.16666666666666666,
-        "nDCG@10": 0.3562071871080222,
+        "MRR@10": 0.2,
+        "nDCG@10": 0.38685280723454163,
         "Recall@10": 1.0
       },
       "Semantic only": {
@@ -768,16 +768,16 @@
         "Recall@10": 1.0
       },
       "top_results": [
-        "- Amon-Ra St. Brown (weekly, wk 9)",
         "- Amon-Ra St. Brown (weekly, wk 10)",
-        "- Amon-Ra St. Brown (weekly, wk 17)",
         "- Amon-Ra St. Brown (weekly, wk 5)",
-        "- Amon-Ra St. Brown (weekly, wk 14)",
-        "+ Amon-Ra St. Brown (weekly, wk 3)",
-        "- Amon-Ra St. Brown (weekly, wk 18)",
+        "- Amon-Ra St. Brown (weekly, wk 4)",
         "- Amon-Ra St. Brown (weekly, wk 13)",
+        "- Amon-Ra St. Brown (weekly, wk 9)",
+        "+ Amon-Ra St. Brown (weekly, wk 3)",
         "- Amon-Ra St. Brown (weekly, wk 15)",
-        "- Amon-Ra St. Brown (weekly, wk 12)"
+        "- Amon-Ra St. Brown (weekly, wk 12)",
+        "- Amon-Ra St. Brown (weekly, wk 11)",
+        "- Amon-Ra St. Brown (weekly, wk 1)"
       ]
     },
     {
@@ -814,16 +814,16 @@
         "Recall@10": 0.5555555555555556
       },
       "top_results": [
-        "+ Tyler Warren (weekly, wk 8)",
-        "+ Tyler Warren (weekly, wk 3)",
-        "+ Tyler Warren (weekly, wk 15)",
         "+ Tyler Warren (weekly, wk 16)",
+        "+ Tyler Warren (weekly, wk 6)",
+        "+ Tyler Warren (weekly, wk 8)",
+        "+ Tyler Warren (weekly, wk 15)",
         "+ Tyler Warren (weekly, wk 7)",
         "+ Tyler Warren (weekly, wk 10)",
-        "+ Tyler Warren (weekly, wk 6)",
         "+ Tyler Warren (weekly, wk 12)",
-        "+ Tyler Warren (weekly, wk 4)",
-        "+ Tyler Warren (weekly, wk 9)"
+        "+ Tyler Warren (weekly, wk 9)",
+        "+ Tyler Warren (weekly, wk 17)",
+        "+ Tyler Warren (weekly, wk 18)"
       ]
     },
     {
@@ -832,11 +832,11 @@
       "query": "compare Caleb Williams and Trevor Lawrence",
       "relevant_in_index": 36,
       "BM25 only": {
-        "P@5": 1.0,
-        "P@10": 1.0,
-        "MRR@10": 1.0,
-        "nDCG@10": 1.0,
-        "Recall@10": 0.2777777777777778
+        "P@5": 0.8,
+        "P@10": 0.9,
+        "MRR@10": 0.5,
+        "nDCG@10": 0.7799082337019198,
+        "Recall@10": 0.25
       },
       "Semantic only": {
         "P@5": 1.0,
@@ -846,30 +846,30 @@
         "Recall@10": 0.2777777777777778
       },
       "Hybrid, no expansion": {
-        "P@5": 1.0,
-        "P@10": 1.0,
-        "MRR@10": 1.0,
-        "nDCG@10": 1.0,
-        "Recall@10": 0.2777777777777778
+        "P@5": 0.8,
+        "P@10": 0.9,
+        "MRR@10": 0.5,
+        "nDCG@10": 0.7799082337019198,
+        "Recall@10": 0.25
       },
       "Hybrid (ANA)": {
-        "P@5": 1.0,
-        "P@10": 1.0,
-        "MRR@10": 1.0,
-        "nDCG@10": 1.0,
-        "Recall@10": 0.2777777777777778
+        "P@5": 0.8,
+        "P@10": 0.9,
+        "MRR@10": 0.5,
+        "nDCG@10": 0.7799082337019198,
+        "Recall@10": 0.25
       },
       "top_results": [
-        "+ Caleb Williams (weekly, wk 14)",
-        "+ Caleb Williams (weekly, wk 11)",
-        "+ Caleb Williams (weekly, wk 6)",
-        "+ Caleb Williams (weekly, wk 7)",
+        "- report (report, wk -1)",
         "+ Trevor Lawrence (weekly, wk 13)",
-        "+ Caleb Williams (weekly, wk 1)",
-        "+ Caleb Williams (weekly, wk 2)",
-        "+ Caleb Williams (weekly, wk 16)",
-        "+ Caleb Williams (weekly, wk 18)",
-        "+ Trevor Lawrence (weekly, wk 17)"
+        "+ Trevor Lawrence (weekly, wk 11)",
+        "+ Trevor Lawrence (weekly, wk 17)",
+        "+ Trevor Lawrence (weekly, wk 18)",
+        "+ Trevor Lawrence (weekly, wk 14)",
+        "+ Trevor Lawrence (weekly, wk 2)",
+        "+ Trevor Lawrence (weekly, wk 1)",
+        "+ Trevor Lawrence (weekly, wk 12)",
+        "+ Trevor Lawrence (weekly, wk 4)"
       ]
     },
     {
@@ -892,30 +892,30 @@
         "Recall@10": 0.008130081300813009
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2,
-        "P@10": 0.1,
-        "MRR@10": 1.0,
-        "nDCG@10": 0.22009176629808017,
-        "Recall@10": 0.008130081300813009
+        "P@5": 0.0,
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "Hybrid (ANA)": {
-        "P@5": 0.2,
+        "P@5": 0.0,
         "P@10": 0.1,
-        "MRR@10": 1.0,
-        "nDCG@10": 0.22009176629808017,
+        "MRR@10": 0.1,
+        "nDCG@10": 0.06362078819895171,
         "Recall@10": 0.008130081300813009
       },
       "top_results": [
-        "+ Aaron Rodgers (weekly, wk 14)",
-        "- Aaron Rodgers (weekly, wk 13)",
         "- Nick Mullens (season, wk -1)",
-        "- Aaron Rodgers (weekly, wk 18)",
-        "- Brady Russell (weekly, wk 15)",
         "- Max Brosmer (season, wk -1)",
-        "- Shane Buechele (season, wk -1)",
+        "- Adrian Martinez (season, wk -1)",
         "- Cooper Rush (season, wk -1)",
+        "- Tyler Huntley (season, wk -1)",
         "- Brady Cook (season, wk -1)",
-        "- Kyle Allen (season, wk -1)"
+        "- Kyle Allen (season, wk -1)",
+        "- Shane Buechele (season, wk -1)",
+        "- Tyson Bagent (season, wk -1)",
+        "+ Aaron Rodgers (weekly, wk 14)"
       ]
     },
     {
@@ -926,8 +926,8 @@
       "BM25 only": {
         "P@5": 0.2,
         "P@10": 0.2,
-        "MRR@10": 1.0,
-        "nDCG@10": 0.2984900352767555,
+        "MRR@10": 0.3333333333333333,
+        "nDCG@10": 0.1736666713479918,
         "Recall@10": 0.021052631578947368
       },
       "Semantic only": {
@@ -938,30 +938,30 @@
         "Recall@10": 0.0
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2,
-        "P@10": 0.1,
-        "MRR@10": 0.3333333333333333,
-        "nDCG@10": 0.11004588314904008,
-        "Recall@10": 0.010526315789473684
+        "P@5": 0.0,
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "Hybrid (ANA)": {
         "P@5": 0.2,
-        "P@10": 0.1,
-        "MRR@10": 0.2,
-        "nDCG@10": 0.08514311764162098,
-        "Recall@10": 0.010526315789473684
+        "P@10": 0.2,
+        "MRR@10": 0.3333333333333333,
+        "nDCG@10": 0.1736666713479918,
+        "Recall@10": 0.021052631578947368
       },
       "top_results": [
-        "- Bam Knight (weekly, wk 7)",
-        "- Aaron Jones (weekly, wk 12)",
-        "- Aaron Jones (weekly, wk 11)",
-        "- Aaron Jones (weekly, wk 14)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
         "+ Derrick Henry (weekly, wk 15)",
         "- A.J. Brown (weekly, wk 14)",
-        "- David Montgomery (weekly, wk 17)",
-        "- Aaron Jones (weekly, wk 10)",
-        "- Miles Sanders (weekly, wk 4)",
-        "- Aaron Jones (weekly, wk 17)"
+        "- report (report, wk -1)",
+        "- Alvin Kamara (season, wk -1)",
+        "- Ty Johnson (season, wk -1)",
+        "- Bijan Robinson (weekly, wk 1)",
+        "- report (report, wk -1)",
+        "+ Kenneth Walker III (weekly, wk 16)"
       ]
     },
     {
@@ -984,30 +984,30 @@
         "Recall@10": 0.010471204188481676
       },
       "Hybrid, no expansion": {
-        "P@5": 0.4,
-        "P@10": 0.2,
-        "MRR@10": 1.0,
-        "nDCG@10": 0.33013764944712026,
-        "Recall@10": 0.010471204188481676
+        "P@5": 0.0,
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "Hybrid (ANA)": {
-        "P@5": 0.2,
-        "P@10": 0.2,
-        "MRR@10": 1.0,
-        "nDCG@10": 0.2863459897524692,
-        "Recall@10": 0.010471204188481676
+        "P@5": 0.0,
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "top_results": [
-        "+ Calvin Ridley (weekly, wk 5)",
         "- Austin Trammell (season, wk -1)",
+        "- report (report, wk -1)",
         "- Allen Lazard (season, wk -1)",
-        "- Robbie Chosen (season, wk -1)",
+        "- Jahdae Walker (season, wk -1)",
         "- KhaDarel Hodge (season, wk -1)",
         "- Mitchell Tinsley (season, wk -1)",
-        "- Jahdae Walker (season, wk -1)",
+        "- Robbie Chosen (season, wk -1)",
         "- Theo Wease Jr. (season, wk -1)",
-        "+ Davante Adams (weekly, wk 2)",
-        "- Calvin Ridley (season, wk -1)"
+        "- Ashton Dulin (season, wk -1)",
+        "- Isaiah Bond (season, wk -1)"
       ]
     },
     {
@@ -1018,8 +1018,8 @@
       "BM25 only": {
         "P@5": 0.4,
         "P@10": 0.7,
-        "MRR@10": 0.5,
-        "nDCG@10": 0.575073986183329,
+        "MRR@10": 0.25,
+        "nDCG@10": 0.5309999066793252,
         "Recall@10": 0.025179856115107913
       },
       "Semantic only": {
@@ -1030,30 +1030,30 @@
         "Recall@10": 0.007194244604316547
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2,
-        "P@10": 0.3,
-        "MRR@10": 1.0,
-        "nDCG@10": 0.36211082347570717,
-        "Recall@10": 0.01079136690647482
+        "P@5": 0.0,
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "Hybrid (ANA)": {
         "P@5": 0.4,
-        "P@10": 0.4,
-        "MRR@10": 1.0,
-        "nDCG@10": 0.44988737637276544,
-        "Recall@10": 0.014388489208633094
+        "P@10": 0.7,
+        "MRR@10": 0.25,
+        "nDCG@10": 0.5309999066793252,
+        "Recall@10": 0.025179856115107913
       },
       "top_results": [
-        "+ Grant Calcaterra (weekly, wk 18)",
         "- A.J. Brown (weekly, wk 12)",
-        "- Grant Calcaterra (weekly, wk 17)",
-        "- John Bates (weekly, wk 7)",
+        "- A.J. Brown (weekly, wk 3)",
+        "- A.J. Brown (weekly, wk 15)",
         "+ Adam Trautman (weekly, wk 2)",
-        "+ Dalton Kincaid (weekly, wk 14)",
-        "- Grant Calcaterra (weekly, wk 12)",
-        "- Dalton Kincaid (weekly, wk 8)",
         "+ Trey McBride (weekly, wk 9)",
-        "- Tyler Warren (weekly, wk 3)"
+        "+ Tommy Tremble (weekly, wk 4)",
+        "+ Austin Hooper (weekly, wk 17)",
+        "+ John FitzPatrick (weekly, wk 3)",
+        "+ Travis Kelce (weekly, wk 8)",
+        "+ Charlie Kolar (weekly, wk 8)"
       ]
     },
     {
@@ -1062,11 +1062,11 @@
       "query": "quarterback 300 passing yards game",
       "relevant_in_index": 68,
       "BM25 only": {
-        "P@5": 0.6,
-        "P@10": 0.3,
+        "P@5": 0.4,
+        "P@10": 0.2,
         "MRR@10": 1.0,
-        "nDCG@10": 0.4440973278132557,
-        "Recall@10": 0.04411764705882353
+        "nDCG@10": 0.3589542101716347,
+        "Recall@10": 0.029411764705882353
       },
       "Semantic only": {
         "P@5": 0.0,
@@ -1076,30 +1076,30 @@
         "Recall@10": 0.014705882352941176
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2,
-        "P@10": 0.3,
-        "MRR@10": 0.3333333333333333,
-        "nDCG@10": 0.25469837558210445,
-        "Recall@10": 0.04411764705882353
+        "P@5": 0.4,
+        "P@10": 0.2,
+        "MRR@10": 1.0,
+        "nDCG@10": 0.3589542101716347,
+        "Recall@10": 0.029411764705882353
       },
       "Hybrid (ANA)": {
         "P@5": 0.4,
-        "P@10": 0.3,
-        "MRR@10": 0.5,
-        "nDCG@10": 0.3125291152215463,
-        "Recall@10": 0.04411764705882353
+        "P@10": 0.2,
+        "MRR@10": 1.0,
+        "nDCG@10": 0.3589542101716347,
+        "Recall@10": 0.029411764705882353
       },
       "top_results": [
-        "- Aaron Rodgers (weekly, wk 14)",
         "+ Justin Herbert (weekly, wk 3)",
         "+ Justin Herbert (weekly, wk 16)",
-        "- Matthew Stafford (weekly, wk 6)",
-        "- Matthew Stafford (weekly, wk 12)",
-        "- Aaron Rodgers (weekly, wk 18)",
-        "- Matthew Stafford (weekly, wk 10)",
-        "- Baker Mayfield (weekly, wk 10)",
-        "- Baker Mayfield (weekly, wk 18)",
-        "+ Baker Mayfield (weekly, wk 5)"
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)"
       ]
     },
     {
@@ -1124,8 +1124,8 @@
       "Hybrid, no expansion": {
         "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.2,
-        "nDCG@10": 0.08514311764162098,
+        "MRR@10": 0.5,
+        "nDCG@10": 0.13886244387355454,
         "Recall@10": 0.011111111111111112
       },
       "Hybrid (ANA)": {
@@ -1136,16 +1136,16 @@
         "Recall@10": 0.0
       },
       "top_results": [
-        "- Josh Downs (weekly, wk 8)",
-        "- Josh Downs (weekly, wk 16)",
-        "- Josh Downs (weekly, wk 3)",
-        "- Josh Downs (weekly, wk 15)",
-        "- Josh Downs (season, wk -1)",
+        "- report (report, wk -1)",
         "- DeVonta Smith (weekly, wk 3)",
         "- Zay Flowers (weekly, wk 17)",
-        "- Tyler Warren (weekly, wk 6)",
         "- Courtland Sutton (weekly, wk 9)",
-        "- Jalen Coker (weekly, wk 13)"
+        "- Jalen Coker (weekly, wk 13)",
+        "- Tyler Warren (weekly, wk 6)",
+        "- Khalil Shakir (weekly, wk 8)",
+        "- DeVonta Smith (weekly, wk 10)",
+        "- Jaxon Smith-Njigba (weekly, wk 3)",
+        "- Chris Olave (weekly, wk 10)"
       ]
     },
     {
@@ -1168,29 +1168,29 @@
         "Recall@10": 0.0
       },
       "Hybrid, no expansion": {
-        "P@5": 0.0,
-        "P@10": 0.3,
-        "MRR@10": 0.16666666666666666,
-        "nDCG@10": 0.2153829792769871,
-        "Recall@10": 0.1111111111111111
+        "P@5": 1.0,
+        "P@10": 1.0,
+        "MRR@10": 1.0,
+        "nDCG@10": 1.0,
+        "Recall@10": 0.37037037037037035
       },
       "Hybrid (ANA)": {
-        "P@5": 0.4,
-        "P@10": 0.6,
-        "MRR@10": 0.25,
-        "nDCG@10": 0.46474568322493615,
-        "Recall@10": 0.2222222222222222
+        "P@5": 1.0,
+        "P@10": 1.0,
+        "MRR@10": 1.0,
+        "nDCG@10": 1.0,
+        "Recall@10": 0.37037037037037035
       },
       "top_results": [
-        "- Marvin Harrison Jr. (weekly, wk 13)",
-        "- Marvin Harrison Jr. (weekly, wk 7)",
-        "- Marvin Harrison Jr. (weekly, wk 17)",
         "+ Dominic Lovett (season, wk -1)",
         "+ LaJohntay Wester (season, wk -1)",
-        "+ Tai Felton (season, wk -1)",
         "+ Jack Bech (season, wk -1)",
         "+ Tetairoa McMillan (season, wk -1)",
-        "- Jimmy Horn Jr. (weekly, wk 9)",
+        "+ Tai Felton (season, wk -1)",
+        "+ Tory Horton (season, wk -1)",
+        "+ Pat Bryant (season, wk -1)",
+        "+ Konata Mumpfield (season, wk -1)",
+        "+ Jalen Royals (season, wk -1)",
         "+ Jordan Watkins (season, wk -1)"
       ]
     },
@@ -1214,30 +1214,30 @@
         "Recall@10": 0.0
       },
       "Hybrid, no expansion": {
-        "P@5": 0.0,
-        "P@10": 0.2,
-        "MRR@10": 0.16666666666666666,
-        "nDCG@10": 0.1478294909154526,
-        "Recall@10": 0.08695652173913043
+        "P@5": 1.0,
+        "P@10": 1.0,
+        "MRR@10": 1.0,
+        "nDCG@10": 1.0,
+        "Recall@10": 0.43478260869565216
       },
       "Hybrid (ANA)": {
-        "P@5": 0.0,
-        "P@10": 0.2,
-        "MRR@10": 0.125,
-        "nDCG@10": 0.13305201013572898,
-        "Recall@10": 0.08695652173913043
+        "P@5": 1.0,
+        "P@10": 1.0,
+        "MRR@10": 1.0,
+        "nDCG@10": 1.0,
+        "Recall@10": 0.43478260869565216
       },
       "top_results": [
-        "- David Montgomery (weekly, wk 17)",
-        "- Velus Jones Jr. (weekly, wk 4)",
-        "- Travis Homer (weekly, wk 7)",
-        "- Julius Chestnut (weekly, wk 17)",
-        "- Travis Homer (weekly, wk 18)",
-        "- Chris Brooks (weekly, wk 16)",
-        "- Reggie Gilliam (weekly, wk 18)",
         "+ Robbie Ouzts (season, wk -1)",
-        "- Travis Homer (weekly, wk 17)",
-        "+ Kalel Mullings (season, wk -1)"
+        "+ Kalel Mullings (season, wk -1)",
+        "+ Cam Skattebo (season, wk -1)",
+        "+ Devin Neal (season, wk -1)",
+        "+ Tahj Brooks (season, wk -1)",
+        "+ Omarion Hampton (season, wk -1)",
+        "+ Trevor Etienne (season, wk -1)",
+        "+ Dylan Sampson (season, wk -1)",
+        "+ DJ Giddens (season, wk -1)",
+        "+ Brashard Smith (season, wk -1)"
       ]
     },
     {
@@ -1260,30 +1260,30 @@
         "Recall@10": 0.0
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2,
-        "P@10": 0.6,
-        "MRR@10": 0.2,
-        "nDCG@10": 0.5013205552671555,
-        "Recall@10": 0.75
+        "P@5": 1.0,
+        "P@10": 0.8,
+        "MRR@10": 1.0,
+        "nDCG@10": 1.0,
+        "Recall@10": 1.0
       },
       "Hybrid (ANA)": {
-        "P@5": 0.6,
-        "P@10": 0.7,
-        "MRR@10": 0.5,
-        "nDCG@10": 0.7142641453319705,
-        "Recall@10": 0.875
+        "P@5": 1.0,
+        "P@10": 0.8,
+        "MRR@10": 1.0,
+        "nDCG@10": 1.0,
+        "Recall@10": 1.0
       },
       "top_results": [
-        "- Bryce Young (weekly, wk 18)",
-        "+ Riley Leonard (season, wk -1)",
         "+ Tyler Shough (season, wk -1)",
-        "- Bryce Young (weekly, wk 16)",
-        "+ Dillon Gabriel (season, wk -1)",
-        "+ Cam Ward (season, wk -1)",
-        "+ Jalen Milroe (season, wk -1)",
+        "+ Riley Leonard (season, wk -1)",
         "+ Jaxson Dart (season, wk -1)",
+        "+ Cam Ward (season, wk -1)",
         "+ Shedeur Sanders (season, wk -1)",
-        "- J.J. McCarthy (weekly, wk 14)"
+        "+ Dillon Gabriel (season, wk -1)",
+        "+ Jalen Milroe (season, wk -1)",
+        "+ Quinn Ewers (season, wk -1)",
+        "- Bryce Young (weekly, wk 18)",
+        "- Bryce Young (weekly, wk 16)"
       ]
     },
     {
@@ -1320,16 +1320,16 @@
         "Recall@10": 0.0970873786407767
       },
       "top_results": [
+        "+ Isaac TeSlaa (weekly, wk 11)",
+        "+ Allen Lazard (weekly, wk 13)",
         "+ DJ Moore (weekly, wk 17)",
-        "+ Calvin Ridley (weekly, wk 5)",
         "+ Derius Davis (weekly, wk 7)",
         "+ Tom Kennedy (weekly, wk 17)",
-        "+ Marvin Harrison Jr. (weekly, wk 13)",
         "+ Alex Bachman (weekly, wk 7)",
-        "+ Allen Lazard (weekly, wk 13)",
-        "+ Isaac TeSlaa (weekly, wk 11)",
-        "+ Kalif Raymond (weekly, wk 6)",
-        "+ Devontez Walker (weekly, wk 5)"
+        "+ Jamal Agnew (weekly, wk 11)",
+        "+ Jaxon Smith-Njigba (weekly, wk 3)",
+        "+ Charlie Jones (weekly, wk 7)",
+        "+ Mecole Hardman (weekly, wk 16)"
       ]
     },
     {
@@ -1352,30 +1352,30 @@
         "Recall@10": 0.017857142857142856
       },
       "Hybrid, no expansion": {
-        "P@5": 0.6,
-        "P@10": 0.6,
-        "MRR@10": 0.5,
-        "nDCG@10": 0.5430029249822634,
-        "Recall@10": 0.10714285714285714
+        "P@5": 1.0,
+        "P@10": 1.0,
+        "MRR@10": 1.0,
+        "nDCG@10": 1.0,
+        "Recall@10": 0.17857142857142858
       },
       "Hybrid (ANA)": {
-        "P@5": 0.2,
-        "P@10": 0.5,
+        "P@5": 1.0,
+        "P@10": 1.0,
         "MRR@10": 1.0,
-        "nDCG@10": 0.5075394027672818,
-        "Recall@10": 0.08928571428571429
+        "nDCG@10": 1.0,
+        "Recall@10": 0.17857142857142858
       },
       "top_results": [
-        "+ Chris Brooks (weekly, wk 16)",
-        "- Chris Brooks (weekly, wk 12)",
-        "- Isaiah Davis (weekly, wk 16)",
-        "- Chris Brooks (weekly, wk 9)",
-        "- Chris Brooks (weekly, wk 18)",
-        "+ Travis Homer (weekly, wk 7)",
         "+ Emanuel Wilson (weekly, wk 15)",
-        "+ Hassan Haskins (weekly, wk 18)",
         "+ Jacob Saylors (weekly, wk 11)",
-        "- Chris Brooks (weekly, wk 13)"
+        "+ Chris Brooks (weekly, wk 16)",
+        "+ Travis Homer (weekly, wk 7)",
+        "+ Hassan Haskins (weekly, wk 14)",
+        "+ Eric Gray (weekly, wk 12)",
+        "+ Kene Nwangwu (weekly, wk 12)",
+        "+ Kalel Mullings (weekly, wk 12)",
+        "+ Sione Vaki (weekly, wk 9)",
+        "+ Sione Vaki (weekly, wk 14)"
       ]
     },
     {
@@ -1398,30 +1398,30 @@
         "Recall@10": 0.0
       },
       "Hybrid, no expansion": {
-        "P@5": 0.4,
-        "P@10": 0.4,
-        "MRR@10": 0.5,
-        "nDCG@10": 0.3787833386759354,
-        "Recall@10": 0.0625
+        "P@5": 1.0,
+        "P@10": 1.0,
+        "MRR@10": 1.0,
+        "nDCG@10": 1.0,
+        "Recall@10": 0.15625
       },
       "Hybrid (ANA)": {
-        "P@5": 0.4,
-        "P@10": 0.4,
-        "MRR@10": 0.5,
-        "nDCG@10": 0.3787833386759354,
-        "Recall@10": 0.0625
+        "P@5": 1.0,
+        "P@10": 1.0,
+        "MRR@10": 1.0,
+        "nDCG@10": 1.0,
+        "Recall@10": 0.15625
       },
       "top_results": [
-        "- Michael Penix Jr. (weekly, wk 9)",
-        "+ Charlie Woerner (weekly, wk 17)",
         "+ Nate Carter (weekly, wk 3)",
-        "- Jeremy McNichols (weekly, wk 16)",
-        "- Cam Skattebo (weekly, wk 5)",
-        "- Jeremy McNichols (weekly, wk 4)",
-        "- Michael Penix Jr. (weekly, wk 4)",
-        "- Jaxson Dart (weekly, wk 8)",
+        "+ Charlie Woerner (weekly, wk 17)",
+        "+ Gunner Olszewski (weekly, wk 3)",
         "+ Charlie Jones (weekly, wk 5)",
-        "+ Gunner Olszewski (weekly, wk 3)"
+        "+ DeAndre Hopkins (weekly, wk 17)",
+        "+ Tyreek Hill (weekly, wk 4)",
+        "+ Terry McLaurin (weekly, wk 15)",
+        "+ Puka Nacua (weekly, wk 4)",
+        "+ Khalil Shakir (weekly, wk 12)",
+        "+ Zach Ertz (weekly, wk 9)"
       ]
     },
     {
@@ -1432,8 +1432,8 @@
       "BM25 only": {
         "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.3333333333333333,
-        "nDCG@10": 0.11004588314904008,
+        "MRR@10": 0.5,
+        "nDCG@10": 0.13886244387355454,
         "Recall@10": 0.01282051282051282
       },
       "Semantic only": {
@@ -1444,10 +1444,10 @@
         "Recall@10": 0.0
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2,
+        "P@5": 0.0,
         "P@10": 0.1,
-        "MRR@10": 0.25,
-        "nDCG@10": 0.09478836436955078,
+        "MRR@10": 0.125,
+        "nDCG@10": 0.06943122193677727,
         "Recall@10": 0.01282051282051282
       },
       "Hybrid (ANA)": {
@@ -1458,16 +1458,16 @@
         "Recall@10": 0.01282051282051282
       },
       "top_results": [
-        "- Matthew Stafford (weekly, wk 6)",
-        "- Justin Herbert (weekly, wk 5)",
-        "- Matthew Stafford (weekly, wk 7)",
-        "- Aaron Rodgers (weekly, wk 14)",
-        "- Justin Herbert (weekly, wk 11)",
+        "- Jameis Winston (weekly, wk 15)",
+        "- Zach Wilson (weekly, wk 18)",
         "- Russell Wilson (weekly, wk 6)",
         "- Brett Rypien (weekly, wk 3)",
+        "- Zach Wilson (weekly, wk 8)",
+        "- Joe Burrow (weekly, wk 2)",
+        "- Kenny Pickett (weekly, wk 10)",
         "+ Dak Prescott (weekly, wk 3)",
         "- Dillon Gabriel (weekly, wk 16)",
-        "- Riley Leonard (weekly, wk 16)"
+        "- Tyler Shough (weekly, wk 3)"
       ]
     },
     {
@@ -1504,16 +1504,16 @@
         "Recall@10": 0.0
       },
       "top_results": [
-        "- Devin Neal (weekly, wk 15)",
-        "- David Montgomery (weekly, wk 17)",
+        "- Jacardia Wright (season, wk -1)",
         "- Jordan Mims (season, wk -1)",
         "- Jakob Johnson (season, wk -1)",
-        "- Jacardia Wright (season, wk -1)",
-        "- Bam Knight (weekly, wk 7)",
-        "- Miles Sanders (weekly, wk 4)",
-        "- Devin Neal (weekly, wk 9)",
-        "- Chris Brooks (weekly, wk 9)",
-        "- Devin Neal (weekly, wk 10)"
+        "- Nate Carter (season, wk -1)",
+        "- Ulysses Bentley IV (season, wk -1)",
+        "- Brady Russell (season, wk -1)",
+        "- Jacob Saylors (season, wk -1)",
+        "- British Brooks (season, wk -1)",
+        "- Kendall Milton (season, wk -1)",
+        "- Craig Reynolds (season, wk -1)"
       ]
     },
     {
@@ -1537,29 +1537,29 @@
       },
       "Hybrid, no expansion": {
         "P@5": 0.0,
-        "P@10": 0.0,
-        "MRR@10": 0.0,
-        "nDCG@10": 0.0,
-        "Recall@10": 0.0
+        "P@10": 0.1,
+        "MRR@10": 0.14285714285714285,
+        "nDCG@10": 0.11305340175787204,
+        "Recall@10": 0.2
       },
       "Hybrid (ANA)": {
-        "P@5": 0.0,
-        "P@10": 0.0,
-        "MRR@10": 0.0,
-        "nDCG@10": 0.0,
-        "Recall@10": 0.0
+        "P@5": 0.2,
+        "P@10": 0.1,
+        "MRR@10": 0.2,
+        "nDCG@10": 0.13120507751234178,
+        "Recall@10": 0.2
       },
       "top_results": [
-        "- Casey Washington (weekly, wk 4)",
-        "- Calvin Ridley (weekly, wk 5)",
         "- Luke McCaffrey (season, wk -1)",
-        "- Chris Moore (season, wk -1)",
         "- Tre Tucker (season, wk -1)",
         "- Jalen Nailor (season, wk -1)",
-        "- DJ Moore (weekly, wk 2)",
-        "- Josh Downs (weekly, wk 16)",
-        "- Davante Adams (weekly, wk 2)",
-        "- Christian Kirk (weekly, wk 16)"
+        "- Alvin Kamara (season, wk -1)",
+        "+ Chris Olave (season, wk -1)",
+        "- Jaylen Waddle (season, wk -1)",
+        "- Jonnu Smith (season, wk -1)",
+        "- Ty Johnson (season, wk -1)",
+        "- Casey Washington (weekly, wk 4)",
+        "- Calvin Ridley (weekly, wk 5)"
       ]
     },
     {
@@ -1596,16 +1596,16 @@
         "Recall@10": 0.0
       },
       "top_results": [
-        "- Aaron Jones (weekly, wk 10)",
-        "- David Montgomery (weekly, wk 17)",
-        "- David Montgomery (weekly, wk 13)",
-        "- Cam Akers (season, wk -1)",
         "- Derrick Henry (season, wk -1)",
-        "- David Montgomery (season, wk -1)",
-        "- Breece Hall (season, wk -1)",
-        "- Christian McCaffrey (season, wk -1)",
         "- RJ Harvey (season, wk -1)",
-        "- Aaron Jones (weekly, wk 17)"
+        "- Breece Hall (season, wk -1)",
+        "- Cam Akers (season, wk -1)",
+        "- David Montgomery (season, wk -1)",
+        "- Christian McCaffrey (season, wk -1)",
+        "- RJ Harvey (weekly, wk 11)",
+        "- David Montgomery (weekly, wk 13)",
+        "- Christian McCaffrey (weekly, wk 13)",
+        "- Brady Russell (season, wk -1)"
       ]
     },
     {
@@ -1642,16 +1642,16 @@
         "Recall@10": 0.0
       },
       "top_results": [
-        "- T.J. Hockenson (weekly, wk 12)",
-        "- Charlie Woerner (weekly, wk 3)",
         "- Jonnu Smith (season, wk -1)",
-        "- Dalton Schultz (weekly, wk 11)",
-        "- Josh Whyle (weekly, wk 17)",
-        "- Luke Musgrave (season, wk -1)",
-        "- Jonnu Smith (weekly, wk 12)",
-        "- Charlie Woerner (season, wk -1)",
-        "- Grant Calcaterra (season, wk -1)",
-        "- Terrance Ferguson (weekly, wk 9)"
+        "- Tetairoa McMillan (weekly, wk 2)",
+        "- DeMario Douglas (weekly, wk 9)",
+        "- Ladd McConkey (weekly, wk 6)",
+        "- A.J. Brown (weekly, wk 14)",
+        "- Bijan Robinson (weekly, wk 1)",
+        "- Amon-Ra St. Brown (weekly, wk 5)",
+        "- Kenneth Walker III (weekly, wk 16)",
+        "- Alvin Kamara (season, wk -1)",
+        "- Tre Tucker (season, wk -1)"
       ]
     },
     {
@@ -1683,21 +1683,21 @@
       "Hybrid (ANA)": {
         "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.5,
-        "nDCG@10": 0.13886244387355454,
+        "MRR@10": 0.3333333333333333,
+        "nDCG@10": 0.11004588314904008,
         "Recall@10": 0.005714285714285714
       },
       "top_results": [
+        "- report (report, wk -1)",
         "- Jonnu Smith (weekly, wk 18)",
         "+ Dalton Kincaid (weekly, wk 14)",
         "- Jonnu Smith (season, wk -1)",
         "- Drew Sample (weekly, wk 17)",
         "- Dalton Kincaid (weekly, wk 18)",
-        "- Nick Kallerup (season, wk -1)",
-        "- Hayden Rucci (season, wk -1)",
-        "- Travis Vokolek (season, wk -1)",
-        "- Nikola Kalinic (season, wk -1)",
-        "- Jack Westover (season, wk -1)"
+        "- Jonnu Smith (weekly, wk 13)",
+        "- Jonnu Smith (weekly, wk 10)",
+        "- Ko Kieft (season, wk -1)",
+        "- Jake Ferguson (weekly, wk 15)"
       ]
     },
     {
@@ -1734,16 +1734,16 @@
         "Recall@10": 0.0
       },
       "top_results": [
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
+        "- report (report, wk -1)",
         "- Josh Downs (weekly, wk 16)",
-        "- Casey Washington (weekly, wk 4)",
-        "- Calvin Ridley (weekly, wk 5)",
-        "- Clayton Tune (weekly, wk 18)",
-        "- DJ Moore (weekly, wk 9)",
-        "- Marvin Harrison Jr. (weekly, wk 13)",
-        "- Jahan Dotson (weekly, wk 8)",
-        "- Jalen Coker (weekly, wk 15)",
-        "- DeVonta Smith (weekly, wk 3)",
-        "- Zay Flowers (weekly, wk 17)"
+        "- Casey Washington (weekly, wk 4)"
       ]
     },
     {
@@ -1798,10 +1798,10 @@
       "query": "Lions running backs",
       "relevant_in_index": 63,
       "BM25 only": {
-        "P@5": 0.4,
+        "P@5": 0.2,
         "P@10": 0.2,
         "MRR@10": 1.0,
-        "nDCG@10": 0.30523488393970116,
+        "nDCG@10": 0.2984900352767555,
         "Recall@10": 0.031746031746031744
       },
       "Semantic only": {
@@ -1813,19 +1813,20 @@
       },
       "Hybrid, no expansion": {
         "P@5": 0.0,
-        "P@10": 0.1,
-        "MRR@10": 0.16666666666666666,
-        "nDCG@10": 0.07839826897867533,
-        "Recall@10": 0.015873015873015872
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "Hybrid (ANA)": {
-        "P@5": 0.0,
+        "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.1,
-        "nDCG@10": 0.06362078819895171,
+        "MRR@10": 1.0,
+        "nDCG@10": 0.22009176629808017,
         "Recall@10": 0.015873015873015872
       },
       "top_results": [
+        "+ Jacob Saylors (weekly, wk 11)",
         "- Jonathan Taylor (weekly, wk 8)",
         "- Jonathan Taylor (weekly, wk 3)",
         "- Aaron Jones (weekly, wk 8)",
@@ -1834,8 +1835,7 @@
         "- Aaron Jones (weekly, wk 12)",
         "- Jonathan Taylor (weekly, wk 16)",
         "- Aaron Jones (weekly, wk 10)",
-        "- Aaron Jones (weekly, wk 11)",
-        "+ Jacob Saylors (weekly, wk 11)"
+        "- Aaron Jones (weekly, wk 11)"
       ]
     },
     {
@@ -1872,16 +1872,16 @@
         "Recall@10": 0.0
       },
       "top_results": [
-        "- Joe Flacco (weekly, wk 9)",
+        "- Jameis Winston (weekly, wk 15)",
+        "- Zach Wilson (weekly, wk 18)",
         "- Russell Wilson (weekly, wk 6)",
         "- Brett Rypien (weekly, wk 3)",
-        "- Dak Prescott (weekly, wk 3)",
-        "- Dillon Gabriel (weekly, wk 16)",
-        "- Riley Leonard (weekly, wk 16)",
-        "- Riley Leonard (weekly, wk 17)",
+        "- Zach Wilson (weekly, wk 8)",
         "- Joe Burrow (weekly, wk 2)",
-        "- Zach Wilson (weekly, wk 18)",
-        "- Spencer Rattler (weekly, wk 15)"
+        "- Mason Rudolph (weekly, wk 13)",
+        "- Kenny Pickett (weekly, wk 10)",
+        "- Dak Prescott (weekly, wk 3)",
+        "- Dillon Gabriel (weekly, wk 16)"
       ]
     },
     {
@@ -1904,30 +1904,30 @@
         "Recall@10": 0.125
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2,
-        "P@10": 0.1,
-        "MRR@10": 1.0,
-        "nDCG@10": 0.2529427027676571,
-        "Recall@10": 0.125
+        "P@5": 0.0,
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "Hybrid (ANA)": {
-        "P@5": 0.2,
-        "P@10": 0.1,
-        "MRR@10": 1.0,
-        "nDCG@10": 0.2529427027676571,
-        "Recall@10": 0.125
+        "P@5": 0.0,
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "top_results": [
-        "+ Derrick Henry (weekly, wk 12)",
-        "- Eric Gray (weekly, wk 12)",
-        "- Kenneth Walker III (weekly, wk 12)",
-        "- Kyle Monangai (weekly, wk 12)",
-        "- Jacob Saylors (weekly, wk 12)",
         "- Dare Ogunbowale (weekly, wk 12)",
         "- Brady Russell (weekly, wk 12)",
-        "- Breece Hall (weekly, wk 12)",
-        "- David Montgomery (weekly, wk 12)",
-        "- Tyjae Spears (weekly, wk 12)"
+        "- British Brooks (weekly, wk 12)",
+        "- Ray Davis (weekly, wk 12)",
+        "- Tyler Goodson (weekly, wk 12)",
+        "- Trevor Etienne (weekly, wk 12)",
+        "- Gary Brightwell (weekly, wk 12)",
+        "- Will Shipley (weekly, wk 12)",
+        "- Dylan Laube (weekly, wk 12)",
+        "- Kyle Monangai (weekly, wk 12)"
       ]
     },
     {
@@ -1964,16 +1964,16 @@
         "Recall@10": 0.0
       },
       "top_results": [
-        "- Devaughn Vele (weekly, wk 8)",
         "- Bo Melton (weekly, wk 8)",
-        "- Calvin Austin III (weekly, wk 8)",
-        "- Xavier Hutchinson (weekly, wk 8)",
-        "- DK Metcalf (weekly, wk 8)",
-        "- KhaDarel Hodge (weekly, wk 8)",
         "- Ke'Shawn Williams (weekly, wk 8)",
-        "- Braxton Berrios (weekly, wk 8)",
-        "- Xavier Worthy (weekly, wk 8)",
-        "- Jamari Thrash (weekly, wk 8)"
+        "- Derius Davis (weekly, wk 8)",
+        "- Anthony Gould (weekly, wk 8)",
+        "- Jahdae Walker (weekly, wk 8)",
+        "- Kameron Johnson (weekly, wk 8)",
+        "- Dee Eskridge (weekly, wk 8)",
+        "- Brycen Tremayne (weekly, wk 8)",
+        "- Gunner Olszewski (weekly, wk 8)",
+        "- Jamal Agnew (weekly, wk 8)"
       ]
     },
     {
@@ -1983,10 +1983,10 @@
       "relevant_in_index": 123,
       "BM25 only": {
         "P@5": 0.0,
-        "P@10": 0.0,
-        "MRR@10": 0.0,
-        "nDCG@10": 0.0,
-        "Recall@10": 0.0
+        "P@10": 0.1,
+        "MRR@10": 0.1,
+        "nDCG@10": 0.06362078819895171,
+        "Recall@10": 0.008130081300813009
       },
       "Semantic only": {
         "P@5": 0.2,
@@ -1996,30 +1996,30 @@
         "Recall@10": 0.016260162601626018
       },
       "Hybrid, no expansion": {
-        "P@5": 0.2,
-        "P@10": 0.2,
-        "MRR@10": 0.2,
-        "nDCG@10": 0.15457433957839825,
-        "Recall@10": 0.016260162601626018
+        "P@5": 0.0,
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "Hybrid (ANA)": {
-        "P@5": 0.2,
-        "P@10": 0.2,
-        "MRR@10": 0.2,
-        "nDCG@10": 0.15457433957839825,
-        "Recall@10": 0.016260162601626018
+        "P@5": 0.0,
+        "P@10": 0.0,
+        "MRR@10": 0.0,
+        "nDCG@10": 0.0,
+        "Recall@10": 0.0
       },
       "top_results": [
-        "- Clayton Tune (weekly, wk 18)",
-        "- Bryce Young (weekly, wk 6)",
-        "- Quinn Ewers (weekly, wk 17)",
         "- Bo Nix (weekly, wk 11)",
-        "+ Aaron Rodgers (weekly, wk 14)",
-        "- Sam Darnold (weekly, wk 12)",
-        "- Marcus Mariota (weekly, wk 7)",
-        "+ Justin Herbert (weekly, wk 9)",
-        "- Cooper Rush (weekly, wk 4)",
-        "- Patrick Mahomes (weekly, wk 14)"
+        "- Quinn Ewers (weekly, wk 17)",
+        "- Patrick Mahomes (weekly, wk 14)",
+        "- Jacoby Brissett (weekly, wk 14)",
+        "- Joe Flacco (weekly, wk 7)",
+        "- Kyler Murray (weekly, wk 1)",
+        "- Jaxson Dart (weekly, wk 16)",
+        "- Justin Fields (weekly, wk 2)",
+        "- Patrick Mahomes (weekly, wk 8)",
+        "- Justin Fields (weekly, wk 7)"
       ]
     },
     {
@@ -2043,29 +2043,29 @@
       },
       "Hybrid, no expansion": {
         "P@5": 0.0,
-        "P@10": 0.0,
-        "MRR@10": 0.0,
-        "nDCG@10": 0.0,
-        "Recall@10": 0.0
+        "P@10": 0.1,
+        "MRR@10": 0.1,
+        "nDCG@10": 0.06362078819895171,
+        "Recall@10": 0.07692307692307693
       },
       "Hybrid (ANA)": {
         "P@5": 0.0,
-        "P@10": 0.0,
-        "MRR@10": 0.0,
-        "nDCG@10": 0.0,
-        "Recall@10": 0.0
+        "P@10": 0.1,
+        "MRR@10": 0.1,
+        "nDCG@10": 0.06362078819895171,
+        "Recall@10": 0.07692307692307693
       },
       "top_results": [
-        "- Gunnar Helm (season, wk -1)",
-        "- Oronde Gadsden II (season, wk -1)",
-        "- Mason Taylor (season, wk -1)",
         "- Moliki Matavao (season, wk -1)",
+        "- Gunnar Helm (season, wk -1)",
+        "- Mason Taylor (season, wk -1)",
+        "- Thomas Fidone II (season, wk -1)",
+        "- Oronde Gadsden II (season, wk -1)",
         "- Jackson Hawes (season, wk -1)",
         "- Elijah Arroyo (season, wk -1)",
         "- Mitchell Evans (season, wk -1)",
         "- Terrance Ferguson (season, wk -1)",
-        "- Thomas Fidone II (season, wk -1)",
-        "- Zaire Mitchell-Paden (season, wk -1)"
+        "+ Colston Loveland (season, wk -1)"
       ]
     },
     {
@@ -2088,30 +2088,30 @@
         "Recall@10": 0.25
       },
       "Hybrid, no expansion": {
-        "P@5": 0.8,
-        "P@10": 0.6,
+        "P@5": 1.0,
+        "P@10": 0.7,
         "MRR@10": 1.0,
-        "nDCG@10": 0.8009634987298764,
-        "Recall@10": 0.75
+        "nDCG@10": 0.9202054614375518,
+        "Recall@10": 0.875
       },
       "Hybrid (ANA)": {
-        "P@5": 0.8,
-        "P@10": 0.6,
+        "P@5": 1.0,
+        "P@10": 0.7,
         "MRR@10": 1.0,
-        "nDCG@10": 0.8009634987298764,
-        "Recall@10": 0.75
+        "nDCG@10": 0.9202054614375518,
+        "Recall@10": 0.875
       },
       "top_results": [
         "+ Jauan Jennings (weekly, wk 6)",
         "+ Jauan Jennings (weekly, wk 2)",
         "+ Jauan Jennings (weekly, wk 4)",
-        "- Marquez Valdes-Scantling (weekly, wk 2)",
         "+ Ricky Pearsall (weekly, wk 17)",
-        "- Skyy Moore (weekly, wk 2)",
         "+ George Kittle (weekly, wk 18)",
         "+ Ricky Pearsall (weekly, wk 4)",
-        "- Jauan Jennings (weekly, wk 16)",
-        "- Luke Farrell (weekly, wk 16)"
+        "+ Mac Jones (weekly, wk 6)",
+        "- Marquez Valdes-Scantling (weekly, wk 2)",
+        "- Skyy Moore (weekly, wk 2)",
+        "- Jauan Jennings (weekly, wk 16)"
       ]
     },
     {
@@ -2122,8 +2122,8 @@
       "BM25 only": {
         "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.2,
-        "nDCG@10": 0.18154179253735267,
+        "MRR@10": 0.3333333333333333,
+        "nDCG@10": 0.23463936301137822,
         "Recall@10": 0.3333333333333333
       },
       "Semantic only": {
@@ -2136,28 +2136,28 @@
       "Hybrid, no expansion": {
         "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.25,
-        "nDCG@10": 0.20210734650054757,
+        "MRR@10": 0.3333333333333333,
+        "nDCG@10": 0.23463936301137822,
         "Recall@10": 0.3333333333333333
       },
       "Hybrid (ANA)": {
         "P@5": 0.2,
         "P@10": 0.1,
-        "MRR@10": 0.25,
-        "nDCG@10": 0.20210734650054757,
+        "MRR@10": 0.3333333333333333,
+        "nDCG@10": 0.23463936301137822,
         "Recall@10": 0.3333333333333333
       },
       "top_results": [
         "- Dont'e Thornton Jr. (season, wk -1)",
         "- LaJohntay Wester (season, wk -1)",
-        "- Tory Horton (season, wk -1)",
         "+ Tetairoa McMillan (season, wk -1)",
-        "- Kyle Williams (season, wk -1)",
-        "- Jaylin Lane (season, wk -1)",
+        "- Tory Horton (season, wk -1)",
+        "- Dominic Lovett (season, wk -1)",
         "- Elic Ayomanor (season, wk -1)",
-        "- Savion Williams (season, wk -1)",
         "- Tai Felton (season, wk -1)",
-        "- Isaac TeSlaa (season, wk -1)"
+        "- Isaac TeSlaa (season, wk -1)",
+        "- Jalen Royals (season, wk -1)",
+        "- Jack Bech (season, wk -1)"
       ]
     }
   ]

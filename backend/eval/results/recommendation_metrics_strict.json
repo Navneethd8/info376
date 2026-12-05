@@ -6,8 +6,8 @@
   "seed": 376,
   "start_sit": {
     "gbm": {
-      "points_per_week": 77.26142592592592,
-      "pct_of_optimal": 0.7704383667201519
+      "points_per_week": 77.21553703703704,
+      "pct_of_optimal": 0.7704369160856974
     },
     "season_avg": {
       "points_per_week": 75.50837037037037,
@@ -33,28 +33,28 @@
   "head_to_head": {
     "season_avg": {
       "gbm_wins": 0.40370370370370373,
-      "ties": 0.30648148148148147
+      "ties": 0.29907407407407405
     },
     "rolling3": {
-      "gbm_wins": 0.3768518518518518,
-      "ties": 0.38333333333333336
+      "gbm_wins": 0.3731481481481482,
+      "ties": 0.3712962962962963
     },
     "last_week": {
-      "gbm_wins": 0.524074074074074,
-      "ties": 0.11666666666666667
+      "gbm_wins": 0.5175925925925926,
+      "ties": 0.12129629629629629
     },
     "random": {
-      "gbm_wins": 0.7916666666666666,
+      "gbm_wins": 0.787962962962963,
       "ties": 0.003703703703703704
     }
   },
   "waivers": {
     "gbm": {
       "recommendation_rate": 1.0,
-      "mean_realized_gain_when_recommended": 8.951333333333334,
-      "mean_projected_gain_when_recommended": 6.609537037037037,
+      "mean_realized_gain_when_recommended": 8.831777777777777,
+      "mean_projected_gain_when_recommended": 6.466414814814815,
       "hit_rate": 0.6925925925925925,
-      "mean_realized_gain_per_team_week": 8.951333333333334
+      "mean_realized_gain_per_team_week": 8.831777777777777
     },
     "season_avg": {
       "recommendation_rate": 1.0,

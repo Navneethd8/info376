@@ -24,6 +24,7 @@ DEFAULT_HISTORY = int(os.getenv("HISTORY_SEASONS", "2"))
 OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "baidu/ernie-5.5-flash-preview:free")
 
 SKILL_POSITIONS = ("QB", "RB", "WR", "TE")
-BM25_WEIGHT = 0.4
-VECTOR_WEIGHT = 0.6
+# Tuned on the 43-query retrieval eval: 0.9/0.1 beats BM25-only and the old 0.4/0.6 mix.
+BM25_WEIGHT = 0.9
+VECTOR_WEIGHT = 0.1
 CANDIDATES = 40

@@ -80,7 +80,9 @@ Drop extra `.md` files in `backend/data/reports` and run ingest again to add the
 
 ## Recommendation limitations
 
-Recommendations are based on the weekly stats available in the local corpus, not upcoming opponent/matchup forecasts, projections from third parties, or real-time injury/news updates. The forecast target is computed as the week after the latest indexed week; a completed season can therefore yield a target beyond the regular season. Re-run ingest for a newer season when its data is available. A roster's league-specific scoring rules and lineup slots are not configurable yet: recommendations use the project's PPR scoring and the UI's standard slots. Waiver candidates and the trade partner's roster must be provided by the user; the app does not claim that every unowned player is available.
+Recommendations are based on the weekly stats available in the local corpus, plus opponent-defense features (PPR allowed to the player's position before the target week, joined to the upcoming opponent from nflverse schedules). They do not use Vegas lines, third-party expert projections, or real-time injury feeds beyond what was snapshotted at ingest. Ask can still call Google News search for recent headlines. The forecast target is the week after the latest indexed week; a completed season can therefore yield a playoff or off-calendar target. Re-run ingest for a newer season when its data is available. A roster's league-specific scoring rules and lineup slots are not configurable yet: recommendations use the project's PPR scoring and the UI's standard slots. Waiver candidates and the trade partner's roster must be provided by the user; the app does not claim that every unowned player is available.
+
+Ingest also writes scouting Markdown into `backend/data/reports` (position leaders, defense matchups, trend and waiver volume notes) and indexes those chunks for search/RAG.
 
 ## Evaluation
 

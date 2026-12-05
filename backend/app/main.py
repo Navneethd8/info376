@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
 from app.config import OPENROUTER_MODEL
-from app.rag import generate, llm_configured
+from app.rag import chat, generate, llm_configured
 from app.recommendations import start_sit, trades, waivers
 from app.retrieve import find_players, index_status, roster_documents, search
 
@@ -93,6 +93,46 @@ class TradeRequest(BaseModel):
     roster_b: list[RosterPlayer] = Field(default_factory=list, max_length=16)
 
 
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+
+    @field_validator("role")
+    @classmethod
+    def valid_role(cls, value: str) -> str:
+        role = value.strip().lower()
+        if role not in {"user", "assistant"}:
+            raise ValueError("role must be user or assistant")
+        return role
+
+    @field_validator("content")
+    @classmethod
+    def content_required(cls, value: str) -> str:
+        text = value.strip()
+        if not text:
+            raise ValueError("content is required")
+        return text
+
+
+class ChatRequest(BaseModel):
+    messages: list[ChatMessage] = Field(default_factory=list, max_length=24)
+    roster: list[RosterPlayer] = Field(default_factory=list, max_length=16)
+    available_player_ids: list[str] = Field(default_factory=list, max_length=200)
+    roster_b: list[RosterPlayer] = Field(default_factory=list, max_length=16)
+
+    @field_validator("available_player_ids")
+    @classmethod
+    def clean_candidate_ids(cls, values: list[str]) -> list[str]:
+        return list(dict.fromkeys(value.strip() for value in values if value.strip()))
+
+    @field_validator("messages")
+    @classmethod
+    def require_messages(cls, values: list[ChatMessage]) -> list[ChatMessage]:
+        if not values:
+            raise ValueError("messages are required")
+        return values
+
+
 def _run_search(body: QueryRequest) -> dict:
     try:
         return search(
@@ -162,6 +202,36 @@ def ask_route(body: QueryRequest) -> dict:
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"OpenRouter request failed: {exc}") from exc
     return {**found, "answer": answer, "llm_configured": True, "message": None}
+
+
+@app.post("/api/chat")
+def chat_route(body: ChatRequest) -> dict:
+    if not llm_configured():
+        return {
+            "answer": None,
+            "tool_events": [],
+            "results": [],
+            "llm_configured": False,
+            "message": "Add OPENROUTER_API_KEY to the repo-root .env to chat with ANA.",
+        }
+    try:
+        result = chat(
+            [message.model_dump() for message in body.messages],
+            roster=[player.model_dump() for player in body.roster],
+            available_player_ids=body.available_player_ids,
+            roster_b=[player.model_dump() for player in body.roster_b],
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"OpenRouter request failed: {exc}") from exc
+    return {
+        **result,
+        "llm_configured": True,
+        "message": None,
+    }
 
 
 def _recommendation_error(exc: Exception) -> HTTPException:

@@ -8,11 +8,12 @@ LINEUP_SLOTS = (
     ("RB2", ("RB",)),
     ("WR1", ("WR",)),
     ("WR2", ("WR",)),
+    ("WR3", ("WR",)),
     ("TE", ("TE",)),
     ("FLEX", ("RB", "WR", "TE")),
 )
-MAX_ROSTER_SIZE = 16
-REQUIRED_POSITION_SLOTS = {"QB": 1, "RB": 2, "WR": 2, "TE": 1}
+MAX_ROSTER_SIZE = 20
+REQUIRED_POSITION_SLOTS = {"QB": 1, "RB": 2, "WR": 3, "TE": 1}
 
 
 def _load_roster(roster: list[dict], projections: dict[str, dict]) -> tuple[list[dict], list[str]]:
@@ -50,7 +51,7 @@ def _best_lineup(players: list[dict]) -> dict[str, Any]:
     primary_slots = {
         "QB": ("QB",),
         "RB": ("RB1", "RB2"),
-        "WR": ("WR1", "WR2"),
+        "WR": ("WR1", "WR2", "WR3"),
         "TE": ("TE",),
     }
     selected_ids = set()
@@ -148,7 +149,7 @@ def _position_need(position: str, lineup: dict) -> int:
         player_position = player["position"]
         if slot_name in {"RB1", "RB2"} and player_position == "RB":
             filled["RB"] += 1
-        elif slot_name in {"WR1", "WR2"} and player_position == "WR":
+        elif slot_name in {"WR1", "WR2", "WR3"} and player_position == "WR":
             filled["WR"] += 1
         elif slot_name == "TE" and player_position == "TE":
             filled["TE"] += 1

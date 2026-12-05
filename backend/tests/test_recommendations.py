@@ -40,8 +40,14 @@ class RecommendationTests(unittest.TestCase):
 
         result = _best_lineup(players)
 
-        self.assertEqual(result["projected_ppr"], 114)
-        self.assertEqual(result["slots"][-1]["player"]["player_id"], "rb3")
+        # QB10 + RB20/19 + WR17/16/15 + TE14 + FLEX rb3(18) = 129
+        self.assertEqual(result["projected_ppr"], 129)
+        flex = next(slot for slot in result["slots"] if slot["slot"] == "FLEX")
+        self.assertEqual(flex["player"]["player_id"], "rb3")
+        self.assertEqual(
+            [slot["player"]["player_id"] for slot in result["slots"] if slot["slot"].startswith("WR")],
+            ["wr1", "wr2", "wr3"],
+        )
 
     def test_start_sit_promotes_the_higher_projected_roster_player(self) -> None:
         projections = {
@@ -89,6 +95,7 @@ class RecommendationTests(unittest.TestCase):
             "b-wr1": ("WR", 30),
             "b-wr2": ("WR", 25),
             "b-wr3": ("WR", 20),
+            "b-wr4": ("WR", 18),
             "b-wr-trade": ("WR", 1),
             "b-rb": ("RB", 10),
             "b-te": ("TE", 10),
@@ -97,6 +104,7 @@ class RecommendationTests(unittest.TestCase):
             player_id: projection(player_id, position, points)
             for player_id, (position, points) in values.items()
         }
+        # A is WR-light (one WR); B is RB-light (one RB) with spare WRs.
         roster_a = [
             player("a-qb", "QB", 25),
             player("a-rb1", "RB", 30),
@@ -111,6 +119,7 @@ class RecommendationTests(unittest.TestCase):
             player("b-wr1", "WR", 30),
             player("b-wr2", "WR", 25),
             player("b-wr3", "WR", 20),
+            player("b-wr4", "WR", 18),
             player("b-wr-trade", "WR", 1),
             player("b-rb", "RB", 10),
             player("b-te", "TE", 10),

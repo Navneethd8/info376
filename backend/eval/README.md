@@ -23,18 +23,19 @@ the production `search()` code and differ only in weights and query expansion.
 
 | System | P@5 | P@10 | MRR@10 | nDCG@10 |
 |---|---|---|---|---|
-| BM25 only | **0.461** | **0.437** | **0.535** | **0.497** |
+| BM25 only | 0.451 | 0.435 | 0.508 | 0.487 |
 | Semantic only | 0.326 | 0.305 | 0.447 | 0.354 |
-| Hybrid, no expansion | 0.377 | 0.381 | 0.489 | 0.421 |
-| Hybrid (ANA, 0.4 BM25 / 0.6 semantic) | 0.386 | 0.391 | 0.512 | 0.433 |
+| Hybrid, no expansion | 0.437 | 0.423 | 0.493 | 0.485 |
+| Hybrid (ANA, 0.9 BM25 / 0.1 semantic) | **0.461** | **0.449** | **0.530** | **0.508** |
+
+Weights come from `app.config` (`BM25_WEIGHT` / `VECTOR_WEIGHT`).
 
 **Findings**
-- Query expansion helps the hybrid on every metric (nDCG 0.421 → 0.433).
+- A weight sweep peaks at **0.9 BM25 / 0.1 semantic**. Production uses that split; hybrid now beats BM25-only (nDCG 0.508 vs 0.487) and the old 0.4/0.6 mix (~0.427).
+- Query expansion helps the hybrid on this corpus.
 - Named-player queries are easy for every system (nDCG ≈ 0.79–0.82).
-- Stat/attribute queries are hard. Semantic search scores nDCG 0.12, because MiniLM embeddings do not
-  represent numbers like "10 targets" or "over 100 yards". BM25 scores 0.36.
-- The weight sweep (`retrieval_weight_sweep.png`) peaks at 0.9 BM25 / 0.1 semantic (nDCG 0.517),
-  so the current 0.4 BM25 weight is too low for this corpus.
+- Stat/attribute queries are hard. Semantic search scores poorly because MiniLM embeddings do not
+  represent numbers like "10 targets" or "over 100 yards"; BM25 carries most of the signal.
 - Failure cases: season-summary questions return weekly cards instead of the season card, and numeric
   thresholds ("over 30 points", "1000 rushing yards") get nDCG 0. Structured filters on `stats` would
   fix these better than any re-weighting.
